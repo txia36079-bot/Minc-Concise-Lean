@@ -1,0 +1,241 @@
+\section{Joint resampling and interpolation}
+
+Write $T_{ii}=1$. For a row set $I$ of size $m$, let $A[I]$ be
+obtained by replacing each row in $I$ by the \emph{sum} of those rows.
+The corresponding matrix of averages has permanent $\per A[I]/m^m$.
+We keep the widths in units of the unnormalized permanent. This
+convention makes the integer rounding in the proof explicit.
+
+\begin{lemma}[Joint resampling descent]\label{lem:joint-resampling}
+Fix $W\ge 10^{500}$ and an integer $R\ge1$. There are integers
+$M\ge10^6$ and $D\ge1000$ depending only on $R$ such that the following
+holds. Let $A$ be a $q$-local minimum, $8\le k\le n$, $3q\le k$.
+Let $U,V$ be disjoint sets of $\ell>0$ rows each, $I=U\cup V$,
+$2q\ell\le k$ and $D\ell\le k$. Suppose that positive integers $h,r$
+satisfy
+\[
+ Dh\le r,\qquad Wr\le P,\qquad
+ MP^2\le\ell r^2\le400000MP^2.
+\]
+For all ordered pairs $i,j\in I$ suppose
+\[
+ P|T_{ij}-1|\le
+ \begin{cases} h,&i,j\text{ in the same group},\\
+ r,&i,j\text{ in different groups}.\end{cases}
+\]
+For one $a\in U$, $b\in V$ suppose $r^2\le RP^2 f_{ab}$.
+Uniform redistribution of the column labels in $I$ into rows of
+size $k$ gives a matrix $A'$ with $\mathbb E\,\per A'<P$.
+\end{lemma}
+
+\begin{proof}
+We use the two-point estimate \textup{(\texttt{TwoPointDrop})}
+proved in the next section, with parameter $8R$, and take its
+constant $M$, increased to an integer at least $10^6$. Put
+\[
+ \tau=10^{85}R,\quad K=10^{330},\quad L=12\tau K,\quad
+ D=1000+L+4L^2+400000ML.
+\]
+The local lower bound on the directed overlaps, applied to a row
+paired with itself, gives $P\ge k$ (see
+\texttt{overlap\_lower}). Set
+$e=\max\{h,\lceil P/\sqrt{k}\rceil\}$. Then
+\begin{equation}\label{eq:joint-floor}
+ P^2\le ke^2,\qquad Le\le r,\qquad L\ell e^2\le P^2.
+\end{equation}
+Indeed the rounded term is at most $2P/\sqrt k$, and
+$4L^2\ell\le k$ and $P^2\le\ell r^2$. For the term $h$ use
+$L\ell h^2\le400000MLP^2/D^2$. Also $\ell\ge3$ by the lower
+bound on $\ell r^2$. These are the rounding and size steps of
+\texttt{PathFloor} and \texttt{PathWitness}.
+
+\paragraph{Path coordinates.}
+For $S=U,V$ write $\bar A_S=\ell^{-1}\sum_{i\in S} A_i$ and
+$\delta_i=\bar A_S-A_i$ for $i\in S$. Define $C(t)$ by replacing
+$A_i$ with $A_i+t\delta_i$ on $I$, $0\le t\le1$.
+For distinct indices in a set $J$ let $F_J(t)$ be the multilinear
+permanent with the rows of $J$ left free and all other rows from
+$C(t)$. Its arguments may be inserted in any order. Thus
+$F_\varnothing(0)=P$, $F_{\{i\}}(0)[x]=P G_i^\top x$ and
+$F_{\{i,j\}}(0)[x,y]=P x^\top H^{ij}y$.
+Use only the fixed differences $d_{uv}=A_u-A_v$, $u,v\in I$,
+with width $w_{uv}=e$ within a group and $w_{uv}=r$ across groups.
+For each of the following coordinates $Z$ use the indicated scale $S_Z$:
+\[
+\begin{array}{c|c}
+ Z(t)&S_Z\\ \hline
+ F_\varnothing(t)&P\\
+ F_{\{i\}}(t)[d_{uv}]& w_{uv}\\
+ P F_{\{i,j\}}(t)[d_{uv},d_{uv}]& w_{uv}^2
+\end{array}
+\qquad(i,j,u,v\in I,\ i\ne j).
+\]
+The factor $P$ in the last row stays fixed. We claim
+\begin{equation}\label{eq:joint-drift}
+ |Z(t)-Z(0)|\le S_Z/\tau
+ \quad\text{simultaneously for all these coordinates.}
+\end{equation}
+
+Here are the local estimates used to prove the claim, with their
+proof dependencies spelled out. At $t=0$ one has
+$|Z(0)|\le10^{33}S_Z$. For the two derivative coordinates this is
+the theorem \texttt{direction\_start} in \texttt{DirectionStart}.
+It applies separately with width $e$ or $r$, using
+\eqref{eq:joint-floor}. The transfer to arbitrary deleted rows is
+proved in \texttt{AllDirections} by successive changes of the
+deleted pair using \texttt{RowTest}. In particular this estimate
+does not require pointwise control of every permanental minor.
+
+Suppose the inequalities \eqref{eq:joint-drift} hold at a given
+time. Write $p_*=F_\varnothing(t)$. Then
+$P/2\le p_*\le2P$ and $|Z(t)|\le10^{34}S_Z$. For $s=2,3,4$,
+$|J|=s$, $J\subseteq I$, the bounds needed below are
+\begin{equation}\label{eq:joint-mixed}
+ |F_J(t)[d_1,\ldots,d_s]|
+ \le 10^{c_s}p_*\prod_{\nu=1}^s(w_\nu/P),
+ \qquad (c_2,c_3,c_4)=(71,240,320),
+\end{equation}
+where each $d_\nu$ is any fixed difference with width $w_\nu$.
+For clarity, the formal proof of these higher derivative estimates
+is organized as follows.
+\begin{itemize}
+\item \texttt{PathDiagonal}, \texttt{PathMixed} and
+\texttt{PathStage} bound the quadratic form on a current row and
+apply Cauchy--Schwarz to the positive semidefinite form
+$F_J[y,x]F_J[y,z]-F_J[y,y]F_J[x,z]$ with $y$ a current deleted
+row. The linear terms are one-row coordinates by contraction.
+\item \texttt{StageRows} replaces that row by another selected
+current row, using that each current row is a convex combination
+of original rows. For a third deleted row $j$, putting $C_j(t)$
+in one slot of the cubic restores the preceding quadratic form.
+The pure cubic bound in \texttt{CubicDiagonal} follows from the
+Laguerre inequality for the stable restriction. In \texttt{TriMixed}
+one first multiplies each argument by the product of the other
+two widths, applies the pure bound to signed sums, then polarizes.
+This gives \texttt{tri\_bound} in \texttt{StageTri}.
+\item \texttt{StageReplace} and \texttt{StageLift} perform the
+row replacement for the fourth slot. The pure
+fourth-order bounds from \texttt{QuartDiagonal} and polarization
+in \texttt{QuartMixed} give \texttt{quart\_bound} in \texttt{StageQuart}.
+These steps use $10^{500}r\le P$ to absorb the replacement errors.
+\end{itemize}
+In these module references the path estimates are written for an
+integer matrix $cC(t)$, $c=N\ell$ at $t=j/N$. Dividing a permanent
+with $s$ free rows by $c^{n-s}$ gives exactly the displayed
+normalization. The local estimates suffice at rational times.
+
+\paragraph{Cancellation in each group.}
+Write a coordinate as $Z=zF_J(t)[\mathbf d]$, where
+$z=1,1,P$ according to the three rows of the table. Its derivative
+from group $S$ is the sum over $i\in S\setminus J$ of
+$z F_{J\cup\{i\}}(t)[\mathbf d,\delta_i]$.
+Choose $j\in S\setminus J$, possible since $|J|\le2$.
+Subtract the expression with the same free row $j$ from each
+summand. The sum of these reference terms over \emph{all} of $S$
+is zero since $\sum_{i\in S}\delta_i=0$. Thus the remaining
+reference terms have a minus sign and indices $i\in S\cap J$.
+For $i\ne j$ the difference of the two forms before multiplication
+by $z$ is exactly
+\[
+ F_{J\cup\{i,j\}}(t)
+ [C_j(t)-C_i(t),\mathbf d,\delta_i].
+\]
+Here $C_j(t)-C_i(t)=(1-t)d_{ji}$ and
+$\delta_i=\ell^{-1}\sum_{v\in S}d_{vi}$. The two extra arguments
+therefore each cost $e/P$ in \eqref{eq:joint-mixed}. A missing
+reference term costs only one such factor. There are at most two
+missing indices per group, and none for the mass coordinate.
+Consequently
+\[
+ |Z'(t)|\le 2K S_Z\{\ell(e/P)^2+2e/P\}
+ \le 6K S_Z/L=S_Z/(2\tau).
+\]
+The identities and missing terms are formalized in
+\texttt{MeanShift}, \texttt{MeanCancel}, \texttt{TriCancel}
+and \texttt{PathVariation}. The three bounds are assembled in
+\texttt{StageMass}, \texttt{StageGrad} and \texttt{StageForm}.
+No minimality assumption is applied to $C(t)$.
+
+For a direct continuation argument, before the first time any
+coordinate reaches its allowed deviation, the derivative bound
+holds at rational times, hence everywhere by polynomial continuity.
+Integration up to that first time gives at most half the allowed
+deviation, a contradiction. This proves \eqref{eq:joint-drift}.
+The discrete proof in \texttt{GridTaylor}, \texttt{GridBound},
+\texttt{PathDrift} and \texttt{PathComplete} (theorem \texttt{mean\_drift}) instead
+uses the uniform $O(N^{-2})$ remainder for the finitely many
+coordinates on a mesh of size $1/N$, with the same factor of two
+as slack.
+
+\paragraph{Preserving the curvature.}
+Set $C=C(1)$, $p_*=\per C$, $d=A_a-A_b$ and $d'=C_a-C_b$.
+Write
+\[
+ x_0=P(T_{ab}-1),\quad y_0=P(T_{ba}-1),\qquad
+ x=F_{\{b\}}(1)[d'],\quad y=-F_{\{a\}}(1)[d'].
+\]
+Since $d'-d=\delta_a-\delta_b$, the gradient bound and $Le\le r$
+give $|x-x_0|,|y-y_0|\le10^{40}r/\tau$. The essential additional
+estimate is
+\[
+ P|(x+y)-(x_0+y_0)|\le10^{80}r^2/\tau.
+\]
+Indeed $x+y=F_{\{a,b\}}(1)[d',d']$ and the analogous identity
+holds at zero. First use \eqref{eq:joint-drift} with $d$ fixed,
+then expand the change of arguments by bilinearity and apply
+\eqref{eq:joint-mixed} with widths $e,r$ and $e,e$.
+This explains why separate first-order estimates alone would
+not suffice.
+
+Put $g=P^2 f_{ab}=-P(x_0+y_0)-x_0y_0$.
+Since $|x_0|,|y_0|\le r$, we have $P|x_0+y_0|\le g+r^2$.
+Using $|p_*-P|\le P/\tau$, $p_*\le2P$ and the preceding estimates,
+\[
+ \big|{-p_*(x+y)-xy}-g\big|
+ \le (g+r^2+2\cdot10^{80}r^2+3\cdot10^{40}r^2)/\tau
+ \le g/2.
+\]
+Here $r^2\le Rg$ and $\tau=10^{85}R$. In particular
+$|x|,|y|\le2r$. These are the estimates of \texttt{EndGradient},
+\texttt{EndSum} and \texttt{EndGap}.
+
+Take $B=\ell C$, $Q=\ell^n$ and width $d_*=2Qr$. The rows of
+$B$ are integral and constant within each group. Its permanent is
+$Qp_*$, its two directed deviations in permanent units are $Qx,Qy$,
+and its unnormalized curvature is $Q^2[-p_*(x+y)-xy]$. Thus
+\[
+ 100d_*\le\per B,\qquad
+ d_*^2\le8R(\per B)^2 f_{ab}(B),\qquad
+ M(\per B)^2\le\ell d_*^2.
+\]
+The next section's two-point estimate yields
+$4\per B[I]<(\per B)m^m$ with $m=2\ell$.
+Since averaging preserves the group sums, $B[I]=\ell A[I]$,
+including the rows outside $I$. Cancelling $Q$ gives
+$2\per A[I]<Pm^m$. This is the reduction in
+\texttt{PooledEnd} and \texttt{EndpointReduction}.
+
+\paragraph{Exact sampling cost.}
+Distinguish the $mk$ individual labels, uniformly permute them
+into $m$ ordered blocks of size $k$, and count the labels of each
+column in each block. For a fixed permanent monomial the $m$
+specified columns are distinct. If their multiplicities in the
+pool are $c_1,\ldots,c_m$, the expected product of the corresponding
+entries is $k^m\prod_i c_i/(mk)_{\underline m}$, by choosing one
+slot per block and sampling without replacement. Linearity gives
+\[
+ \mathbb E\,\per A'=\frac{k^m}{(mk)_{\underline m}}\per A[I],
+ \qquad (z)_{\underline m}=\prod_{i=0}^{m-1}(z-i).
+\]
+Because $2m\le k$, the elementary product bound gives
+\[
+ \frac{(mk)_{\underline m}}{(mk)^m}
+ \ge 1-\sum_{i=0}^{m-1}\frac{i}{mk}\ge\frac12 .
+\]
+Combining the two strict and weak inequalities proves the lemma.
+The finite counting argument is in \texttt{Sampling},
+\texttt{Shuffle} and \texttt{Descent}, and
+the last comparison in \texttt{FallingHalf}. Redistribution
+preserves both margins and changes at most $m$ rows, so the
+strict expectation decrease contradicts $q$-local minimality.
+\end{proof}

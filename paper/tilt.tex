@@ -1,0 +1,79 @@
+\section{Two constant groups and the adjacent-mode tilt}\label{sec:tilt}
+\begin{proposition}[TwoPointDrop]\label{two-point}
+For every $R\ge1$ there exists $M=M(R)$ with the following property.
+Hold all but $2\ell$ rows fixed, and write $F_j$ for the permanent with
+$j$ copies of $X$ and $2\ell-j$ copies of $Y$, all entries nonnegative.
+Let $F_\ell>0$, $a=F_{\ell+1}/F_\ell$, $b=F_{\ell-1}/F_\ell$.
+If
+\[
+ 0<d\le 1/100,\quad |a-1|,|b-1|\le d,\quad
+ d^2\le R(1-ab),\qquad \ell d^2\ge M,
+\]
+then replacing these rows by $(X+Y)/2$ gives permanent below $F_\ell/4$.
+\end{proposition}
+\begin{proof}
+Put $m=2\ell$, $C_j=\binom{m}{j}F_j$ and $Q(z)=\sum_j C_jz^j$.
+The new permanent is $2^{-m}Q(1)$. Applying the directional derivatives
+for the fixed rows to $\prod_i z_i$ and substituting $zX+Y$ gives
+$Q/m!$. Stability under these operations gives only real nonpositive roots
+(by continuity for zero coordinates, since $C_\ell>0$).
+Let $x=C_{\ell+1}/C_\ell=\ell a/(\ell+1)$ and $Z=Q(1/x)$.
+Each root $r$ contributes $1-p+pz$ to $Q(z/x)/Z$, with
+$p=(1-rx)^{-1}$. Thus $f_j=C_j x^{-j}/Z=\Pr(S=j)$ for a sum $S$
+of independent Bernoulli variables. In particular
+\[
+ f_\ell=f_{\ell+1}>0,\quad
+ L=f_{\ell-1}/f_\ell=(\ell/(\ell+1))^2ab,\qquad 1-L\ge d^2/R.
+\]
+The law and all laws obtained by omitting a summand are log-concave
+with interval support. In convolution of $g$ with a Bernoulli law
+the mixed term in the new log-concavity difference is
+$p(1-p)(g_jg_{j-1}-g_{j-2}g_{j+1})\ge0$ and the pure terms are
+nonnegative by induction. Hence $f_\ell$ is maximal.
+
+Write $\mu=\mathbb E S$ and $V=\operatorname{Var}S$. For a summand of
+parameter $p$ let $u,v,w$ be its conditional probabilities of success
+at totals $\ell-1,\ell,\ell+1$. They satisfy $u\le v\le w$, since
+the conditional odds at total $j$ are proportional to $g_{j-1}/g_j$
+for the omitted law $g$ (cross-multiply at its boundary). Moreover
+\[
+ (1-p)v=pL(1-u),\qquad (1-p)w=p(1-v).
+\]
+Consequently $v\le p\le w$ and $L(1-u)w=v(1-v)$, including the
+deterministic cases by inspection. It follows that
+\[
+ (1-L)p(1-p)\le(1-L)w(1-u)
+ =(w-v)(1-u)+v(v-u)\le w-u.
+\]
+Conditional probabilities sum to the conditioning total. Summation yields
+\[
+ \ell\le\mu\le\ell+1,\qquad (1-L)V\le2,\qquad d^2V\le 2R.
+\]
+Chebyshev's inequality puts at least $3/4$ of the mass within
+$2\sqrt{V+1}$ of $\mu$, an interval containing at most $5\sqrt{V+1}$
+integers. Thus $f_\ell\ge 3/(20\sqrt{V+1})$.
+
+For $M\ge1$, $|x-1|\le2d$ and $x\in[1/2,2]$. Taylor's formula applied
+to $\log(1-p+pe^t)$ gives a second derivative
+$p(1-p)e^t/(1-p+pe^t)^2\le 2p(1-p)$ between $0$ and $t=\log x$.
+Thus
+\[
+ \log\mathbb E[x^{S-\ell}]
+ \le (\mu-\ell)\log x+V(\log x)^2\le 1+32R .
+\]
+Finally $\binom{2\ell}{\ell}/4^\ell\le1/\sqrt{\ell+1}$ by induction.
+Undoing the tilt gives
+\[
+ \frac{Q(1)}{4^\ell F_\ell}
+ =\frac{\binom{2\ell}{\ell}}{4^\ell}
+  \frac{\mathbb E[x^{S-\ell}]}{f_\ell}
+ \le \frac{20e^{1+32R}}{3}\sqrt{\frac{2R+1}{M}}.
+\]
+Choose $M$ so the right side is strictly below $1/4$.
+\end{proof}
+The integer proof in \texttt{PBSign}, \texttt{PBDense} and
+\texttt{PBUpper} obtains the root restriction from a polynomial sign
+test, including at multiple roots. The conditional argument is in
+\texttt{PBLocal} and \texttt{PBVariance}. The formal proof bounds the
+product directly in \texttt{PBMGF} and uses its own sufficient threshold
+in \texttt{PBThreshold}.

@@ -1,0 +1,207 @@
+\section{Second-order cancellation in a column}
+\label{sec:column-cancellation}
+
+We work at a $q$-local minimum with $3q\le k$. For a symmetric matrix
+$B$ write $B[x]=x^\top Bx$ and $B(x,y)=x^\top By$. Fix distinct rows
+$u,s$. Put
+\[
+ K=H^{us},\quad D=\operatorname{diag}(G_u),\quad d_t=T_{tu},\quad \alpha_t=DA_t/d_t,\]\[
+ \alpha=\alpha_s,\quad \beta=\alpha_u,
+ \qquad N=\mathbf1\mathbf1^\top-d_sD^{-1}KD^{-1}.
+\]
+The first minors are positive, including at zero entries (the deleted
+Hall condition in \texttt{Separation.lean} and \texttt{Denominators.lean}).
+Each $\alpha_t$ is a probability vector. Since $KA_s=G_u$ and
+$K[A_s]=d_s$, the signature bound gives $N\succeq0$, $N\alpha=0$,
+$N_{ii}=1$, and
+\[
+ N[\beta]=f_{us},\qquad
+ \omega_i:=(N\beta)_i=1-d_sG_{si}/G_{ui}.
+\]
+Fix a column $i$, write $I_i=\{t\notin\{u,s\}:A_{ti}>0\}$, and assume
+$I_i\ne\varnothing$. All sums indexed by $t,v$ below are over $I_i$.
+
+\begin{lemma}[Column equation]\label{lem:column-equation}
+Suppose $X_t=N[\alpha_t]\le\chi^2$ for all $t\in I_i$, where
+$0\le\chi\le 1/100$. Put $c_i=G_{ui}$, $b_t=(N\alpha_t)_i$, and define
+\[
+ L_i=\sum_t\frac{\alpha_{ti}}{1-b_t},\qquad
+ q_i^*=\frac1{L_i}\sum_t\frac{\alpha_{ti}\alpha_t}{(1-b_t)^2},
+ \qquad Q_i=\mathbf1^\top q_i^* .
+\]
+Here $\alpha_{ti}=c_i A_{ti}/d_t$. The mass $Q_i$ lies between
+$(1+\chi)^{-1}$ and $(1-\chi)^{-1}$. For every $y\in\mathbb R^n$,
+\begin{align}
+ (Q_i-\alpha_i)(Ny)_i
+ &= y_i-\alpha_i\mathbf1^\top y+(q_i^*)^\top Ny+R_i(y),
+ \label{eq:column-exact}\\
+ |R_i(y)|&\le 60\chi^2\sqrt{L_i(N[y]-(Ny)_i^2)}.
+ \label{eq:column-error}
+\end{align}
+In particular, if $\chi\le8b$ this gives the bound
+$7500b^2\sqrt{L_iN[y]}$. The equation uses the stated mass $Q_i$ even
+when it differs from one.
+\end{lemma}
+
+\begin{proof}
+Write $F^{u_1\ldots u_j}$ for the symmetric multilinear form obtained
+by inserting its arguments in the listed rows and dividing the resulting
+permanent by $P$. Let
+\[
+ h=Ke_i,\qquad K_t(x,y)=F^{ust}(e_i,x,y),\qquad
+ g_t=h^\top A_t=\frac{c_i d_t}{d_s}(1-b_t).
+\]
+The formula for $g_t$ follows from the definition of $N$, and
+$|b_t|\le\sqrt{X_t}$ by Cauchy--Schwarz. Thus $g_t>0$.
+Since $K_tA_t=h$, the same signature bound applied after deleting column
+$i$ gives
+\[
+ M_t=hh^\top-g_tK_t\succeq0,\qquad M_tA_t=0 .
+\]
+Expansion in column $i$, including the two cases when one of the deleted
+columns is $i$, gives
+\begin{equation}\label{eq:column-expansion}
+ \sum_t A_{ti}K_t=K-e_i h^\top-h e_i^\top .
+\end{equation}
+Set $x_t=A_t/g_t$, so $h^\top x_t=1$.
+
+\medskip\noindent\emph{Transferring the quadratic bound.}
+We first show that, for $h^\top z=0$,
+\begin{equation}\label{eq:column-transfer}
+ K[A_t]M_t[z]\le -3g_t^2 K[z].
+\end{equation}
+Indeed $K[A_t]=d_t^2(1-X_t)/d_s>0$. The cubic
+$F^{ust}(z+\lambda A_t,z+\lambda A_t,z+\lambda A_t)$ has three real
+roots, and the quadratic $K_t[z+\lambda A_t]$ interlaces it. To see this,
+take the diagonal polynomial of $F^{ust}$, a positive multiple of
+$\prod_{a\notin\{u,s,t\}}D_{A_a}(\prod_j x_j)$, where the product of
+derivatives means composition. Real stability is preserved under these
+nonnegative directional derivatives. Substitute $z+\lambda A_t+\mu e_i$;
+the result is affine in $\mu$, with coefficient $3K_t[z+\lambda A_t]$.
+It is stable by approximation of $A_t$ by positive vectors and closure
+under limits, since the leading coefficient in $\lambda$ is positive.
+For a stable pencil $p+\mu q$, the quotient $q/p$ has nonpositive
+imaginary part in the upper half-plane. After common factors are removed,
+its real poles are simple with positive residues (inspect the argument
+near a pole). It decreases between consecutive poles and has a zero
+between them. This gives weak interlacing on restoring the common factors.
+
+The quadratic roots are $\pm a$, where $a^2=M_t[z]/g_t^2$.
+If the cubic roots are $l\le -a\le m\le a\le r$, then
+$lm+lr+mr\le -a^2$: the expression is affine in $m$, and the endpoint
+bounds follow from $(l+a)(r+a)\le0$ and $(l-a)(r-a)\le0$.
+Comparing the coefficient of $\lambda$ proves \eqref{eq:column-transfer}.
+For $z=x_v-x_t$ we have
+\[
+ -K[z]\le\frac1{d_s}
+ \left(\frac{d_v}{g_v}\sqrt{X_v}+\frac{d_t}{g_t}\sqrt{X_t}\right)^2 .
+\]
+This follows by discarding the negative square in $-K[z]$ and applying
+the triangle inequality for $\sqrt{N[\cdot]}$. Consequently
+\begin{equation}\label{eq:column-cross}
+ M_t[x_v]=M_t[x_v-x_t]\le
+ \frac{3\chi^2}{1-\chi^2}
+ \left(1+\frac{1+\chi}{1-\chi}\right)^2\le13\chi^2 .
+\end{equation}
+
+\medskip\noindent\emph{Cancellation between two rows.}
+For $t\ne v$ put
+$L=g_tg_v F^{ustv}(e_i,\cdot,\cdot,\cdot)$ and $d=x_v-x_t$.
+Then $L(x_v,\cdot,\cdot)=g_tK_t$,
+$L(x_t,\cdot,\cdot)=g_vK_v$, and $L(x_t,x_v,\cdot)=h^\top$.
+Hence, for $h^\top z=0$,
+\[
+ z^\top(M_tx_v+M_vx_t)=-L(d,d,z).
+\]
+For any $w\perp h$ set $J=M_t[w]$ and $\varepsilon=M_t[x_v]$.
+The polynomial $L(w+\lambda x_v,w+\lambda x_v,w+\lambda x_v)$
+has only real roots by the same stability argument, now with the
+additional derivative $D_{e_i}$. Its coefficients in descending order are
+$1-\varepsilon,-3M_t(x_v,w),-3J,L(w,w,w)$.
+The sum of the squared roots is at most
+\[
+ \left(\frac{9\varepsilon}{(1-\varepsilon)^2}
+                  +\frac6{1-\varepsilon}\right)J\le 7J
+\]
+by \eqref{eq:column-cross} and Cauchy--Schwarz. Bounding the product
+of their absolute values by the arithmetic--geometric mean inequality
+gives $|L(w,w,w)|\le4J^{3/2}$.
+For $D',Z'$ of $M_t$-seminorm at most one in $h^\perp$, use
+\[
+ 6L(D',D',Z')=L[(Z'+D')^3]+L[(Z'-D')^3]-2L[(Z')^3],
+ \quad L[w^3]:=L(w,w,w).
+\]
+The parallelogram law gives $M_t[Z'+D']+M_t[Z'-D']\le4$, so the sum
+of the two cubed seminorms is at most $8$. Thus the right side has
+absolute value at most $4(8+2)=40$. Scaling $d,z$ separately gives
+\[
+ |L(d,d,z)|\le(20/3)M_t[d]\sqrt{M_t[z]}.
+\]
+For a vanishing seminorm, divide by the seminorm plus a positive
+quantity and then let that quantity tend to zero.
+
+\medskip\noindent\emph{Averaging and changing coordinates.}
+Write
+\[
+ S=\sum_t A_{ti}/g_t,\quad w_t=A_{ti}/(g_t S),\quad
+ \bar M=\sum_t w_tM_t,\qquad \bar x=\sum_t w_tx_t.
+\]
+Multiply the two-row identity by $w_tw_v$ and sum over ordered pairs.
+The diagonal terms vanish since $M_tx_t=0$; the left side sums to
+$2z^\top\bar M\bar x$. By \eqref{eq:column-cross} and Cauchy--Schwarz,
+\[
+ |z^\top\bar M\bar x|
+ \le \tfrac12(20/3)13\chi^2\sum_t w_t\sqrt{M_t[z]}
+ \le 60\chi^2\sqrt{\bar M[z]} .
+\]
+For $n_i=(Ny)_i$ put $z=D^{-1}(y-(\mathbf1^\top y-n_i)\alpha)$.
+Then $h^\top z=0$ because $\mathbf1^\top Dz=n_i$ and $NDz=Ny$.
+From \eqref{eq:column-expansion} and $h^\top\bar x=1$,
+\[
+ Sz^\top\bar M\bar x=z_i-z^\top K\bar x,\qquad
+ S\bar M[z]=-K[z].
+\]
+Substituting the formula for $g_t$ gives
+$Sc_i^2=d_sL_i$, $w_t=\alpha_{ti}/((1-b_t)L_i)$ and
+$D\bar x=(d_s/c_i)q_i^*$. This also proves the stated bounds on $Q_i$.
+In particular,
+\[
+ c_i z^\top K\bar x=n_iQ_i-(q_i^*)^\top Ny,\qquad
+ -Sc_i^2 K[z]=L_i(N[y]-n_i^2).
+\]
+Taking $R_i(y)=-Sc_i z^\top\bar M\bar x$ gives the equation with error at most $60\chi^2\sqrt{L_i(N[y]-n_i^2)}$.
+\end{proof}
+
+\paragraph{Use in a local band.}
+Take $b=m/P$ with $m$ an integer. Suppose $k^{-1/2}\le b\le 1/2000$ and for every $t\in I_i$ all
+six directed overlaps between distinct members of $\{u,s,t\}$ differ
+from one by at most $b$. The three-row bound in the normalization needed
+here is
+\[
+ 0\le d_t^2-d_s K[A_t]\le 400 b^2d_t^2 .
+\]
+For the integer proof see \texttt{Cancellation.lean}
+(\texttt{LocalMinimum.triple\_error}), \texttt{Relative.lean}
+and \texttt{SmallBand.lean} (\texttt{BandTriple.relative}).
+Indeed $K[A_t]$ is the normalized three-row value with three copies of
+$A_t$. Thus $X_t\le400b^2$ and we may take $\chi=20b$.
+In particular, substituting $y=\beta$ and using
+$|(q_i^*)^\top N\beta|\le Q_i\chi\sqrt{f_{us}}$ gives
+\[
+ \left|(Q_i-\alpha_i)\omega_i-(\beta_i-\alpha_i)\right|
+ \le (Q_i\chi+60\chi^2\sqrt{L_i})\sqrt{f_{us}} .
+\]
+This form retains the individual entries of the two selected rows.
+For $y=e_j$, $j\ne i$, the corresponding estimate is
+\[
+ \left|(Q_i-\alpha_i)
+ \left(1-\frac{d_s H^{us}_{ij}}{G_{ui}G_{uj}}\right)+\alpha_i\right|
+ \le Q_i\chi+60\chi^2\sqrt{L_i}.
+\]
+\begingroup\raggedright The integer implementations of the transfer, polarization and weighted
+average are in \texttt{BandTransfer.lean}, \texttt{BandKernel.lean},
+\texttt{BandPair.lean} and \texttt{BandAverage.lean}; they allow
+larger absolute constants. The coordinate shift and the error after
+clearing denominators are in \texttt{CoordinateShift.lean} and
+\texttt{ShiftEstimate.lean}.
+\par\endgroup

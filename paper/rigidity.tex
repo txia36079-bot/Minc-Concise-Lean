@@ -1,0 +1,245 @@
+\section{Rigidity after support compression}
+
+Fix $q\ge1$ and take $k\ge3q$, $n\ge k$. Let $A$ be a $q$-local
+minimum and $P=\per A$. We use the conclusion of
+\texttt{SupportCompression} from the preceding section in its integer
+normalization. Thus there is an integer $e>0$ such that
+\begin{equation}\label{rig:small}
+\begin{gathered}
+  |Pp_{vj}-P|\le e\quad(A_{vj}>0),\qquad
+  5\cdot10^{14}e\le P,\qquad P^2\le ke^2,\\
+  10^{50}ke^3\le P^3,\qquad 10^{50}k^2e^5\le P^5 .
+\end{gathered}
+\end{equation}
+The order of the indices matters here. The integer called
+\texttt{overlapNum} with arguments $u,s$ is $P A_s^\top G_u=P T_{su}$.
+We work with the original rows throughout. This permits the use of
+$z_j^2\ge |z_j|$ without an approximation to the integer row difference.
+
+\begin{lemma}[Localization]\label{rig:loc}
+If $A_{ui}\ge2$, there are a row $s$ and a radius $r$ such that
+\[
+ A_{si}=0,\qquad |P T_{su}-P|\le r\le e,\qquad
+ 10^{20}kre\le P^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $m=\max_{v,j} A_{vj}$. The entry estimate
+(\texttt{support\_entry}) gives $P^2m\le4\cdot10^6ke^2$.
+Also $P\le e^2$ by \texttt{per\_le\_square}. Choose
+$L=\lfloor10^{17}e^2/P\rfloor+1$, so
+$10^{17}e^2\le PL\le2\cdot10^{17}e^2$.
+Set $R=12Lm$ and $r=10R$. Then
+$P^3r\le 9.6\cdot10^{25}ke^4$.
+The last two inequalities in \eqref{rig:small} give $r\le e$ and
+$10^{20}kre\le P^2$, respectively. Also $P/k\le R$.
+
+Consider the integer levels $b_v=P(T_{uv}-1)$, with $b_u=0$.
+For an integer $|t|\le R$ separating nonempty sets
+$S=\{v:b_v\ge t\}$ and $S'=\{w:b_w<t\}$, put
+$D_t=\{v:|b_v-t|\le2L\}$. We claim that $2m|D_t|\ge k$.
+Indeed, for $v\in S$, $w\in S'$ sharing column $j$, the shared-column
+comparison in \texttt{LevelEdge.lean} gives
+\[
+ \left|P(p_{vj}-p_{wj})-(b_v-b_w)\right|
+ \le 10^{17}e^2/P\le L .
+\]
+Its one-sided hypotheses hold since $b_v\ge-e$ and $b_w\le e$.
+Consequently $P(p_{vj}-p_{wj})\ge-L$ everywhere across the cut,
+and it is at least $L$ unless both endpoints belong to $D_t$.
+
+Give each such triple $(v,w,j)$ weight $A_{vj}A_{wj}$.
+The weighted sum of $p_{vj}-p_{wj}$ is zero. Indeed, the terms
+with both rows in $S$ cancel, and summing over all $w$ gives zero
+by the row and column Laplace identities and regularity.
+The total crossing weight $C$ is positive by the mixed-column
+lemma for local minima. Thus the weight $C_t$ with both endpoints
+in $D_t$ satisfies $C\le2C_t$. In each column let $x,y$ be its
+two side masses and $x',y'$ their restrictions to $D_t$. Since
+$x+y=k$,
+\[
+ kx'y'\le xy(x'+y')\le xy\,m|D_t|.
+\]
+Summing gives $kC_t\le m|D_t|C$, as claimed.
+
+If every level is in $[-R,R]$, this interval contains all $n\ge k$
+rows. If a level exceeds $R$, use the $2m$ disjoint bands centred at
+$(6j+2)L$ for $0\le j<2m$. Each cut is crossed, and all bands lie
+in $[0,R]$. For a level below $-R$ use the reflected centres.
+Hence at least $k$ rows satisfy $|b_v|\le R$. Column $i$ has at most
+$k-1$ positive entries, so some such row $s$ has $A_{si}=0$.
+We have obtained $|PT_{us}-P|\le R$. Finally
+$T_{su}+T_{us}\ge2-2/k$ by the averaged swap inequality, and
+$T_{su}T_{us}\le1$ by curvature. Since $P/k\le R\le P/10$,
+these imply $|PT_{su}-P|\le10R$.
+The counting and reversal steps are formalized in
+\texttt{BandSize}, \texttt{PackedRadius}, \texttt{ManyLevels} and
+\texttt{NarrowReverse}, assembled in \texttt{Compression.lean}.
+\end{proof}
+
+\subsection*{The coordinate estimate at the integer scale}
+Fix the rows in Lemma~\ref{rig:loc}. Write $d=PT_{su}$,
+$C_j=PG_{uj}$, $C'_j=PG_{sj}$ and $D=PH^{us}$.
+For vectors $x,y$ write $D(x,y)=x^\top D y$. Define
+\[
+ M(x,y)=D(A_s,x)D(A_s,y)-dD(x,y),\qquad
+ S=A^\top A,\qquad z=A_u-A_s .
+\]
+Here $D(A_s,x)=C^\top x$ and $D(A_s,A_s)=d>0$. The signature
+inequality makes $M$ positive semidefinite. In particular
+\begin{equation}\label{rig:tilt}
+ M(z,z)=P^2 f_{us},\qquad M(e_j,z)=P C_j-d C'_j=:\tau_j,
+ \qquad M(A_s,y)=0 .
+\end{equation}
+Here $e_j$ denotes the $j$th coordinate vector. Put
+$J=\operatorname{supp} A_u\cup\operatorname{supp} A_s$ and define
+\[
+ R_j(y)=k^2M(e_j,y)-M(Se_j,y)-P^2 y_j,\qquad
+ R(x,y)=\sum_j x_j R_j(y).
+\]
+The following quantitative form of the column estimates specifies
+the precision needed for all three tests.
+
+\begin{lemma}\label{rig:tests}
+Put $E=\lfloor10^{25}ke^3/P\rfloor+1$.
+For $i,a\in J$ and $v=e_i-e_a$ one has, for every $j\in J$,
+\[
+ |R_j(z)|\le E,\qquad |R_j(Sz)|\le k^2E,\qquad
+ |R_j(Sv)|\le kE .
+\]
+Moreover
+\[
+ M(Sv,Sv)+P^2\|Av\|_2^2\le 6408000000\,k^2e^2 .
+\]
+\end{lemma}
+\begin{proof}
+We record the inputs from the column calculation explicitly.
+For $j\in J$, a positive entry in row $u$ or $s$ witnesses the
+local column condition by \texttt{NearColumns.lean}. The estimates
+in \texttt{LocalBands} and \texttt{ZeroCell} therefore apply even
+when one of the two entries is zero. In particular
+$|kC_j-P|\le1000e$. Set $b=1000e$.
+The pointwise column cancellation estimate
+(\texttt{RawPoint.lean}, theorem \texttt{raw\_point}) is
+\begin{align*}
+ P|R_j(y)|\le{}&
+ 10^{10}kb^2g+100P^2b l
+ +64kb^2(B_0+g)+400040kb^2g
+\end{align*}
+whenever $M(y,y)\le g^2$, $|D(A_s,y)|\le B_0$,
+$|y_j|\le l$, with nonnegative bounds.
+For clarity, the four terms come respectively from the cubic
+remainder, the coefficient of $y_j$, the term involving $A_{sj}$,
+and replacement of the weighted row sum by the full Gram column.
+The separate inequalities are proved in \texttt{CubicResidual},
+\texttt{LeadingResidual}, \texttt{CellCorrection} and
+\texttt{ColumnResidual}. The sum, before cancelling
+the common positive denominator, is in \texttt{AssembleResidual}.
+In particular the omission of rows $u,s$ in the weighted sum
+is accounted for in the last term.
+
+For $(y,\lambda)=(z,1),(Sz,k^2),(Sv,k)$ we may use
+\[
+ g=80000\lambda e,\qquad B_0=2000\lambda e,
+ \qquad l=2\lambda m.
+\]
+Here are details of the reductions to the column bounds.
+For $z$ use \eqref{rig:tilt}, $P^2 f_{us}\le9e^2$
+(\texttt{GapScale}) and $D(A_s,z)=P-d$.
+For each $j\in J$, the column estimates
+\texttt{ColumnCost} and \texttt{ColumnDeviation} give
+\[
+ \sqrt{M(Se_j,Se_j)}\le40000ke,\qquad
+ |D(A_s,Se_j)-kP|\le1000ke.
+\]
+Apply the seminorm triangle inequality and subtract the common
+$kP$ using $\sum z_j=\sum v_j=0$.
+Now $\|z\|_1\le2k$, $\|v\|_1\le2$, and
+$0\le S_{ij}\le km$. These give precisely the stated bounds.
+Also $P^2\|Av\|_2^2\le2kmP^2\le8\cdot10^6k^2e^2$,
+which proves the last assertion.
+Substitution in the pointwise estimate and $P^2m\le4\cdot10^6ke^2$
+give $P|R_j(y)|\le10^{25}\lambda ke^3\le\lambda PE$.
+The substitutions are checked in \texttt{BaseAllowance},
+\texttt{GramEntries}, \texttt{GramZ}, \texttt{GramH} and
+\texttt{ControlledRigidity}.
+\end{proof}
+
+\begin{proposition}[Microscopic rigidity]
+Under \eqref{rig:small}, no entry of $A$ can be at least two.
+\end{proposition}
+\begin{proof}
+Suppose $A_{ui}\ge2$ and choose $s$ by Lemma~\ref{rig:loc}.
+Then $z_i\ge2$ and $\sum_jz_j=0$, so choose $a$ with $z_a\le-1$.
+Put $v=e_i-e_a$. In particular $i,a\in J$.
+
+For every $z_j>0>z_l$, the one-unit exchange is feasible.
+The local second-minor estimate and the swap inequality give
+\begin{equation}\label{rig:swap}
+ k^2(C_j-C'_j-C_l+C'_l)\le 2k^2D_{jl}
+ \le2P+200000e .
+\end{equation}
+The upper bound uses \texttt{LocalSecond} on both columns
+of $J$ as in \texttt{PairUpper}. Pair the $t=\sum_{z_j>0}z_j$
+positive units with the negative units. Then $t\le k$ and
+$\|z\|_2^2\ge2t$. The paired sum on the left of \eqref{rig:swap}
+is $k^2(2P-d-PT_{us})$. Using
+$P^2 f_{us}=(d-P)^2+d(2P-d-PT_{us})$ gives
+\begin{equation}\label{rig:excess}
+ k^2 M(z,z)-P^2\|z\|_2^2
+ \le k^2 r^2+(2r+400000e)Pk .
+\end{equation}
+Indeed multiply the paired inequality by $d>0$, bound
+$d\le P+r\le2P$, and subtract $2P^2t$.
+
+Define the positive semidefinite form
+$\mathcal C(x,y)=M(Sx,Sy)+P^2(Ax)^\top Ay$.
+By expanding $R(x,y)$ and using symmetry we get the exact identities
+\begin{align*}
+ \mathcal C(z,z)&=k^2\bigl(k^2M(z,z)-P^2\|z\|_2^2\bigr)
+                 -k^2R(z,z)-R(z,Sz),\\
+ k^2M(z,Sv)&=\mathcal C(z,v)+R(z,Sv).
+\end{align*}
+Only coordinates of $J$ enter these errors. Lemma~\ref{rig:tests}
+and \eqref{rig:excess} now yield
+\begin{align*}
+ \mathcal C(z,z)&\le X:=k^2\bigl(k^2r^2+(2r+400000e)Pk\bigr)+4k^3 E,\\
+ \mathcal C(v,v)&\le Y:=6408000000\,k^2e^2,\qquad
+ |R(z,Sv)|\le2k^2 E .
+\end{align*}
+Since $ke^2\ge P^2$ and $e\ge1$, rounding gives
+$E\le2\cdot10^{25}ke^3/P$. Thus \eqref{rig:small} gives
+$16E\le P^2$ and $10^{20}kEe^2\le P^4$. To check the product
+estimate explicitly, divide $128XY$ by $k^4$. The result is
+\[
+ 820224000000\bigl((kre)^2+(2r+400000e)Pke^2+4kEe^2\bigr)
+ \le P^4
+\]
+by localization, $r\le e$ and \eqref{rig:small}.
+Cauchy--Schwarz gives $|\mathcal C(z,v)|\le\sqrt{2XY}
+\le k^2P^2/8$, where the factor two allows separate applications
+to the two summands. The second identity therefore implies
+$|M(z,Sv)|\le P^2/4$.
+
+Finally subtract $R_a(z)$ from $R_i(z)$ and use \eqref{rig:tilt}.
+It follows that
+\[
+ k^2(\tau_i-\tau_a)
+ = P^2(z_i-z_a)+M(Sv,z)+R_i(z)-R_a(z)
+ \ge (3-1/4-1/8)P^2 .
+\]
+On the other hand the exact relation
+$\tau_j=d(C_j-C'_j)+(P-d)C_j$, together with
+$k|C_i-C_a|\le2000e$, gives by \eqref{rig:swap}
+\[
+ k^2(\tau_i-\tau_a)
+ \le (P+r)(2P+200000e)+2000kre
+ \le \tfrac94 P^2 .
+\]
+This contradicts $3-1/4-1/8>9/4$.
+The two energy identities and the product estimate are checked in
+\texttt{RawGlobal}, \texttt{RawCross} and \texttt{ProductBudget}.
+The last two inequalities are \texttt{RawConflict} and
+\texttt{TiltUpper}. The complete implication is assembled in
+\texttt{Microscopic.lean} and \texttt{Localization.lean}.
+\end{proof}

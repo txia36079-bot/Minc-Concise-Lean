@@ -1,0 +1,286 @@
+\section{Selecting the two groups and compressing the support}
+\label{sec:selection}
+
+Fix a positive integer $q$ and suppose that $A$ is a $q$-local minimum,
+with $n\ge k$ and $k$ sufficiently large in terms of $q$. Write
+\[
+ \delta=\max_{A_{ui}>0}|p_{ui}-1|,\qquad m=\max_{v,j} A_{vj}.
+\]
+The levels used below are $a_v=T_{uv}-1$, with the \emph{same} reference
+row $u$ for all $v$. This choice allows us to count distinct rows and
+then control all directed overlaps inside each selected group.
+
+\begin{proposition}[Support compression]\label{prop:selection}
+There is a positive integer $e$ such that $\epsilon=e/P$ satisfies
+\[
+ \max\{\delta,k^{-1/2}\}\le\epsilon\le (5\cdot10^{14})^{-1},
+ \qquad 10^{50}k\epsilon^3\le1,\qquad 10^{50}k^2\epsilon^5\le1.
+\]
+\end{proposition}
+
+We specify the form of the two-group estimate used here. Put
+$W_0=10^{500}$. For each positive integer $R$ we may fix integers
+$M\ge10^6$ and $D\ge1000$. Suppose $X,V$ are disjoint sets of $\ell$
+rows each, $u\in X$, $s\in V$, and $h,r$ are positive multiples of
+$1/P$. Require $|T_{vw}-1|\le h$ for ordered pairs in either set,
+and $|T_{vw}-1|\le r$ for ordered pairs in opposite sets. The other
+requirements are
+\begin{equation}\label{eq:sel-input}
+\begin{gathered}
+  2q\ell\le k,\quad D\ell\le k,\quad Dh\le r,\quad W_0 r\le1,\\
+  M\le\ell r^2\le400000M,\qquad r^2\le R f_{us}.
+\end{gathered}
+\end{equation}
+Then the mean permanent after resampling $X\cup V$ is strictly below
+$P$, contradicting local minimality. This is
+\texttt{GroupDescentAt} in \texttt{GroupDescent.lean}, with widths
+divided by $P$ and the gap divided by $P^2$. Only the distinguished
+pair $(u,s)$ needs the lower bound on curvature.
+
+\subsection{Levels reached from an extreme entry}
+
+Suppose, seeking a contradiction, that
+\begin{equation}\label{eq:sel-fifth}
+ 10^{50}k^2\delta^5>1 .
+\end{equation}
+Then $k\delta^2>10^{-20}k^{1/5}$, so $k\delta^2$ exceeds any fixed
+constant once $k$ is large enough. In particular $k\delta\ge16$.
+Choose $A_{ui}>0$ with $p_{ui}=1+\sigma\delta$, $\sigma\in\{1,-1\}$.
+We have $a_u=0$ and
+\begin{equation}\label{eq:sel-far}
+ \text{some }v\text{ satisfies }\quad -\sigma a_v\ge
+ \tfrac14\min(\delta,1).
+\end{equation}
+Indeed, the $A_{vi}/k$-weighted mean of $p_{vi}$ in column $i$ is
+one. Choose a supported entry on the opposite side of one. For
+$\sigma=1$, the swap inequality averaged over the other row gives
+$T_{vu}\ge1+(1-2/k)\delta-2/k\ge1+\delta/2$.
+Thus $T_{uv}\le1/T_{vu}$. For $\sigma=-1$, interchanging the roles
+of the supported entries gives $T_{uv}\ge1+\delta-2/k$.
+These are the two cases of \texttt{ExtremeLevel.lean}.
+
+For any candidate $s\ne u$, put $t=T_{su}$ and
+$J=t p_{si}-p_{ui}$. The averaged swap and the two-row quadratic
+form give, respectively,
+\begin{equation}\label{eq:sel-margin}
+ (t-1)(p_{ui}-t)-2p_{ui}t/k\le J,\qquad
+ |J|\le p_{ui}\sqrt{f_{us}} .
+\end{equation}
+Indeed the swap gives $p_{si}\ge(1-2/k)p_{ui}+1-t$.
+For the second bound apply Cauchy--Schwarz to
+$G_uG_u^\top-tH^{us}$ at $e_i,A_u$, and multiply by $k$.
+The formal estimates are in \texttt{TiltSwap.lean} and
+\texttt{Coordinate.lean}. We will use throughout
+\[
+ 2-2/k-T_{us}\le t\le 1/T_{us}.
+\]
+In particular the sign of $t-1$ is controlled when the level
+$a_s$ is separated from zero on a scale much larger than $1/k$.
+
+\subsection{Counting rows at small deviation}
+
+First apply the two-group estimate with $R=10^{18}$, and retain
+its $M,D$. Define
+\[
+ N=8\cdot10^6(M+1),\qquad
+ C\ge\max\{5\cdot10^{14},4W_0,2\cdot10^{17}D(12N+1)\}
+\]
+with $C$ a fixed integer. Consider the case $\delta\le1/C$. Set
+\[
+ \ell=\lceil M/\delta^2\rceil,\qquad
+ L=\lceil10^{17}P\delta^2\rceil/P,\qquad H=6NL .
+\]
+Here $P\ge k$ by positivity of the integral first minors and row
+expansion. Consequently $P\delta^2\ge1$ and
+$L\le2\cdot10^{17}\delta^2$. Thus $D(2H+L)\le\delta$ and
+$H\le\delta/1000$. Also $M\le\ell\delta^2\le M+1$ and
+$2(q+D)\ell\le k$ by \eqref{eq:sel-fifth} for large $k$.
+
+We record precisely the local consequences of column cancellation
+needed for counting. Under the support bound $\delta\le(5\cdot
+10^{14})^{-1}$ and $k\delta^2\ge1$, they are
+\begin{align}
+ m/k &\le 4\cdot10^6\delta^2,\label{eq:sel-entry}\\
+ |(p_{vj}-p_{wj})-(a_v-a_w)|&\le L
+ \quad(A_{vj}A_{wj}>0,\ a_v\ge-2\delta,\ a_w\le2\delta),
+ \label{eq:sel-edge}\\
+ |T_{vw}-1-(a_w-a_v)|&\le L
+ \quad(|a_v|,|a_w|\le\delta).\label{eq:sel-spread}
+\end{align}
+\begingroup\emergencystretch=3em
+The entry bound follows from
+\texttt{support\_entry} in \texttt{SupportEntry.lean} with width $P\delta$. The shared-column
+comparison follows from \texttt{level\_edge} in \texttt{LevelEdge.lean}.
+There the one-sided level assumptions first give two-sided control
+by \texttt{LevelLink.lean}. The coordinate estimate of
+\texttt{LevelTilt.lean} is then averaged against $A_u$ in
+\texttt{LevelAverage.lean} and compared with its value at $j$.
+For arbitrary pairs, \texttt{LevelSpread.lean} and
+\texttt{ClusterSpread.lean} give \eqref{eq:sel-spread}.
+In particular \eqref{eq:sel-edge} does not require an a priori
+bound on the levels of every row.
+\par\endgroup
+
+\begin{lemma}[Rows in a crossed interval]\label{lem:sel-interval}
+If $[b,b+6NL]\subset[-\delta,\delta]$ and some levels are at most
+$b$ and at least $b+6NL$, respectively, this interval contains
+the levels of at least $\ell$ distinct rows.
+\end{lemma}
+\begin{proof}
+For a crossed threshold $\lambda\in[-\delta,\delta]$ put
+$S=\{v:a_v\ge\lambda\}$, $U=S^c$ and
+$B=\{v:|a_v-\lambda|\le2L\}$. Write
+\[
+ c(S,U)=\sum_j\sum_{v\in S,w\in U}A_{vj}A_{wj}.
+\]
+The mixed-column property gives $c(S,U)>0$
+(\texttt{Mixed.lean}). The cut identity is
+$\sum_{j,v\in S,w\in U}A_{vj}A_{wj}(p_{vj}-p_{wj})=0$.
+By \eqref{eq:sel-edge} the difference on each contributing pair
+is at least $-L$, and at least $L$ unless both rows lie in $B$.
+Hence $c(S,U)\le2c(S\cap B,U\cap B)$.
+In each column let $x,y$ be its masses on $S,U$, and $x',y'$
+the corresponding masses restricted to $B$. Since $x+y=k$,
+\[
+ kx'y'\le xy(x'+y')\le xy\,m|B|.
+\]
+Summation and cancellation give $|B|\ge k/(2m)$.
+Use the $N$ thresholds $b+(6j+2)L$, $0\le j<N$. Their closed bands
+are disjoint and contained in the given interval. By
+\eqref{eq:sel-entry}, $2m\ell\le kN$, proving the claim.
+\end{proof}
+
+Apply the lemma to the interval between $0$ and $-\sigma H$ and
+to the interval of length $H$ starting at
+$-\sigma\lfloor P\delta/10\rfloor/P$ and extending to the right.
+Both are crossed by \eqref{eq:sel-far}; here $P\delta\ge1000$.
+Choose $\ell$ rows in each interval, including $u$ in the first.
+Call the resulting sets $X,V$. They are disjoint, and
+$\delta/16\le-\sigma a_v\le\delta/8$ throughout $V$.
+By \eqref{eq:sel-spread} we may take $h=2H+L$, $r=\delta$.
+Select $s\in V$ with $\ell A_{si}\le k$, using the column sum.
+This last choice controls the contribution from column $i$.
+
+Indeed $k\delta^2\ge10^8$ for large $k$, and the bounds on $t$
+give $\delta/20\le\sigma(t-1)\le\delta/4$. Thus
+\eqref{eq:sel-margin} gives $J\ge\delta^2/100$. To obtain
+quadratic curvature we need the sharper coordinate bound
+\begin{equation}\label{eq:sel-tilt}
+ J\le 2p_{ui}p_{si}A_{si}/k
+          +21000\delta\,p_{ui}\,g/P,
+ \qquad g\in\mathbb Z_{\ge0},\quad g^2\ge P^2 f_{us}.
+\end{equation}
+This is \texttt{small\_tilt} in \texttt{SmallTilt.lean} after
+division by $P^3/k$. The construction
+in \texttt{NearColumns.lean} and the estimate in
+\texttt{ZeroCell.lean} give the required local bounds, including
+$p_{si}\le2$ even when $A_{si}=0$. The proof applies
+\texttt{PointBound.lean} to the coordinate difference
+$A_{ui}G_{ui}-A_{si}G_{si}$, absorbing the positive first term
+as in \texttt{absorb\_row}.
+If $10^{18}f_{us}<\delta^2$, take
+$g=\lfloor P\delta/10^8\rfloor$. This is admissible since
+$P^2 f_{us}$ is a nonnegative integer (if $g=0$ it vanishes,
+and otherwise $P\delta<2\cdot10^8g$).
+Equation \eqref{eq:sel-tilt} now implies
+\[
+ J\le 8/\ell+42000\delta^2/10^8<\delta^2/100,
+\]
+a contradiction. This proves the last condition of
+\eqref{eq:sel-input} and completes the selection in the small case.
+
+\subsection{Selection without a small support bound}
+
+Now $\delta>1/C$. Apply the two-group estimate a second time,
+with $R=(310\cdot1000\cdot200C)^2$ and new constants $M,D$.
+This order of choices is essential: $C$ was fixed using only the
+first application. Put
+\[
+ \begin{gathered}
+ \rho=\lfloor P/(100C)\rfloor/P,\quad r=310\rho,\quad
+ h=\lfloor P\rho/D\rfloor/P,\\
+ \ell=M(200C)^2,\quad d=100\ell(200C)(2D).
+\end{gathered}
+\]
+For large $k$ we have
+\[
+ (200C)^{-1}\le\rho\le(100C)^{-1},\quad
+ \rho/(2D)\le h\le\rho/D,\quad
+ 2d^2\le k,\quad k\rho^2\ge10^6 .
+\]
+In particular $W_0r\le1$, $100\ell\le dh$, and
+$M\le\ell r^2\le 4\cdot310^2 M$. The row budgets hold since
+$\ell$ is fixed.
+
+We recall the short crossing argument used to find rows at this
+scale. For any integer $d'\ge2$ with $2(d')^2\le k$, every
+nontrivial cut contains a pair $v,w$ on opposite sides satisfying
+\begin{equation}\label{eq:sel-near}
+ (1-2/d')G_{vj}\le G_{wj},\qquad
+ (1-2/d')G_{wj}\le G_{vj}\quad\text{for every }j .
+\end{equation}
+For a proof, draw $v\to w$ when $T_{vw}\ge1-2/k$. The lower
+bound on $T_{vw}+T_{wv}$ makes the digraph semicomplete.
+The cut identity and column averaging produce a shared column
+with a supported value at most one on the first side and at least
+one on the second; the averaged swap then supplies an outgoing
+arc (\texttt{CutSign.lean}, \texttt{Extremes.lean}). A shortest
+directed cycle meeting both sides has length at most three, since
+any chord across the cut shortens it in one direction.
+The arc estimate in \texttt{Ratio.lean} gives
+$k(G_{vj}-G_{wj})^2\le2G_{vj}^2$ on $v\to w$ when
+$G_{vj}\ge G_{wj}$. Following at most two arcs in either direction
+gives \eqref{eq:sel-near} (\texttt{ShortCycle.lean},
+\texttt{Close.lean}).
+
+Use $d'=\lfloor4/\rho\rfloor+1$. At any crossed threshold
+$\tau\le2$ for $T_{uv}$ the lower endpoint of a crossing pair has
+overlap in $[\tau-\rho,\tau)$, by averaging
+\eqref{eq:sel-near} against $A_u$. By \eqref{eq:sel-far}, we may
+use $\tau=1-\rho$ if $\sigma=1$, and $\tau=1+2\rho$ otherwise.
+This supplies $s$ with $\rho\le-\sigma a_s\le2\rho$.
+In particular $\rho/2\le\sigma(t-1)\le3\rho$, where $t=T_{su}$.
+Since $\delta\ge100\rho$, the left side of
+\eqref{eq:sel-margin} is at least
+\[
+ \tfrac12\rho(\delta-3\rho)-4(1+\delta)/k
+ \ \ge\ \frac{\rho(1+\delta)}{1000\cdot200C}.
+\]
+Here $\delta/(1+\delta)\ge1/(2C)$ and $1/k\le\rho^2/10^6$.
+As $p_{ui}\le1+\delta$, this proves $r^2\le R f_{us}$.
+See \texttt{LargeEndpoint.lean}, \texttt{LargeMargin.lean}
+and \texttt{LargeGap.lean} for the integer inequalities.
+
+Starting at each center $z=u,s$, repeatedly use
+\eqref{eq:sel-near} with $d'=d$ across the cut of the rows already
+chosen, adding one new row until there are $\ell$.
+Each new row is at distance at most $\ell$ steps from the center.
+Thus any two rows in one group have minor vectors comparable in
+both directions with factor at least $1-4\ell/d$. Averaging against
+$A_w$ shows that replacing $z$ by a member $v$ changes $T_{wz}$
+by at most $h$ whenever $T_{wz}\le2$, since $100\ell\le dh$.
+The same comparison gives within-group width $h$ by using a
+diagonal overlap. For $w$ in the group at $s$ this yields
+$\rho-h\le |T_{uw}-1|\le 3\rho$, so $w$ cannot belong to the
+group at $u$. Reversing the overlap gives $|T_{wu}-1|\le30\rho$:
+indeed $2-2/k-x\le y\le1/x$ yields $|y-1|\le10b$ whenever
+$|x-1|\le b$, $1/k\le b\le1/10$. Replacing $u$ by any member
+$v$ of its group gives $|T_{wv}-1|\le31\rho$, and reversing once
+more gives $|T_{vw}-1|\le310\rho$. This proves the required
+two-sided control (\texttt{NearBall.lean}, \texttt{BallControl.lean},
+\texttt{ReverseShift.lean}, \texttt{LargeGroups.lean}).
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:selection}]
+Both cases of \eqref{eq:sel-fifth} have produced a forbidden
+mean decrease. See \texttt{Selection.lean}, theorem
+\texttt{extreme\_of\_groups\_at}. Hence $10^{50}k^2\delta^5\le1$.
+Take $e=\max\{P\delta,\lceil P/\sqrt{k}\rceil\}$, an integer since
+$Pp_{ui}$ is integral. As $P\ge k$, the rounded term divided by
+$P$ is at most $2/\sqrt{k}$. It too satisfies the fifth-power
+inequality for all sufficiently large $k$. Thus
+$\epsilon\le10^{-10}k^{-2/5}$, which gives the remaining two
+upper bounds for large $k$. This last argument is
+\texttt{compression\_of\_extreme} in \texttt{ExtremeDescent.lean},
+with the rounding and power comparisons in \texttt{FloorScale.lean},
+\texttt{FloorFifth.lean} and \texttt{FifthSmall.lean}.
+\end{proof}

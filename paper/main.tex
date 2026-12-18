@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\DeclareMathOperator{\per}{per}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{Minc's Conjecture 24 for Large Degrees}
+\author{}
+\date{\small Revised concise manuscript with a companion Lean proof}
+\begin{document}
+\maketitle
+\begin{abstract}
+For all sufficiently large $k$, uniformly over $n\ge k$, every minimizer of
+the permanent among nonnegative integer matrices of order $n$ with all row
+and column sums $k$ is a zero--one matrix. In fact, a matrix with a repeated
+edge admits a strict improvement involving $o(k)$ rows. We prove the local
+statement first. A two-group redistribution rules out large deviations of
+permanental minors, and a discrete swap rules out a repeated edge in the
+remaining regime. An adjacent-mode tilt gives a direct variance bound for
+the two-group estimate.
+\end{abstract}
+
+\section{Introduction}
+Write $\Lambda_n^k$ for the nonnegative integer $n\times n$ matrices
+with every line sum equal to $k$, and $\Lambda_n^{k,01}$ for their
+zero--one members. Counting perfect matchings with edge multiplicities
+gives $\per A$. Minc's Conjecture 24~\cite{minc} asks whether restricting
+the minimum to $\Lambda_n^{k,01}$ changes its value for $1\le k\le n$.
+The van der Waerden theorem~\cite{ego,fal} resolves the case $k=n$.
+The lower bounds of Schrijver~\cite{sch} and the stable-polynomial
+approach of Gurvits~\cite{gur} motivate the study of local changes in
+this discrete minimum.
+
+\begin{theorem}\label{main}
+There is an absolute $K_0$ such that for $n\ge k\ge K_0$ every minimizer
+on $\Lambda_n^k$ belongs to $\Lambda_n^{k,01}$. More precisely, for each
+positive integer $q$ there exists $K(q)$ such that for all $n\ge k\ge K(q)$
+and $A\in\Lambda_n^k\setminus\Lambda_n^{k,01}$ there is $B\in\Lambda_n^k$
+with
+\[
+ \per B<\per A,\qquad q\,|\{u:A_u\ne B_u\}|\le k.
+\]
+\end{theorem}
+
+Fix $q$. Call $A$ a \emph{$q$-local minimum} if no such $B$ exists.
+On the changed rows the sum in each column is automatically preserved.
+For any $\varepsilon>0$ take $q>1/\varepsilon$ to recover the uniform
+$o(k)$ statement. We take $k\ge 3q$ throughout the local argument.
+This permits two- and three-row moves. Larger moves require their own
+budget check. No threshold in the argument depends on $n$.
+
+\paragraph{Reading the proof.}
+The companion formalization is part of this concise proof.
+We give the mathematical argument and use named results in the accompanying
+Lean files for the longer finite estimates, especially the propagation
+of errors, selection of rows and coordinate bounds. File names refer to
+the root of the repository. All minors are divided by the permanent
+of the current matrix unless a different normalization is specified.
+In the formalization denominators are cleared, so a deviation of size
+$b$ in normalized units corresponds to a numerator of size $bP$.
+The formalized conclusion is existential and we make no claim here
+about a numerical value of $K_0$.
+\input{geometry}
+\input{path}
+\input{tilt}
+\input{column}
+\input{selection}
+\input{rigidity}
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+If a nonsimple $A$ admitted no improvement within budget, it would
+be a $q$-local minimum with a cell of multiplicity at least two.
+The preceding contradiction applies once $k$ exceeds the finitely many
+thresholds for this fixed $q$. Thus the improving redistribution exists.
+A global minimum is in particular a $1$-local minimum, so $K(1)$ suffices
+for the first assertion.
+\end{proof}
+\paragraph{Formal verification.}
+The definitions are in \texttt{Model.lean} and \texttt{Local.lean}.
+The last analytic input is discharged in \texttt{PBFinish.lean} using
+the algebraic closedness of $\mathbb C$. The theorem
+\texttt{Minc.concise\_main} has type
+$\texttt{Minc.SparseDescent}\land\texttt{Minc.LargeDegree}$.
+Run \texttt{lake build} and \texttt{lake env lean Minc.lean} with
+the pinned toolchain to check the statement and its axiom dependencies.
+The kernel checks the formal theorem. Expository estimates in this
+article may use different constants from their integer counterparts.
+
+\begin{thebibliography}{5}
+\bibitem{ego} G. P. Egorychev, The solution of van der Waerden's problem for permanents, Adv. Math. 42 (1981), 299--305.
+\bibitem{fal} D. I. Falikman, Proof of the van der Waerden conjecture on the permanent of a doubly stochastic matrix, Mat. Zametki 29 (1981), 931--938.
+\bibitem{gur} L. Gurvits, Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials, Electron. J. Combin. 15 (2008), R66.
+\bibitem{minc} H. Minc, \emph{Permanents}, Encyclopedia of Mathematics and its Applications, Vol. 6, Addison-Wesley, 1978.
+\bibitem{sch} A. Schrijver, Counting 1-factors in regular bipartite graphs, J. Combin. Theory Ser. B 72 (1998), 122--135.
+\end{thebibliography}
+\end{document}

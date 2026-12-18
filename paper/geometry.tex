@@ -1,0 +1,181 @@
+\section{Preliminaries and first-order geometry}
+
+Fix a positive integer $q$ and a $q$-local minimum $A$ of degree $k$.
+In this section assume $k\ge 3q$. Thus every comparison changing at
+most three rows is available. Write $A_u$ for row $u$, regarded as a
+column vector in scalar products. For a set of rows $S$, its support
+neighbourhood $N(S)$ satisfies $k|S|\le k|N(S)|$ by the column sums.
+Hall's theorem gives a positive transversal, so $P=\per A>0$.
+
+Write $A(u\mid i)$ for deletion of row $u$ and column $i$, and similarly
+for several deletions. Define
+\[
+ G_{ui}=\frac{\per A(u\mid i)}P,\qquad p_{ui}=kG_{ui}.\]\[
+ H^{us}_{ij}=\frac{\per A(u,s\mid i,j)}P\quad(u\ne s,\ i\ne j),
+ \qquad H^{us}_{ii}=0.
+\]
+Let $G_u=(G_{ui})_i$, $T_{us}=A_u^\top G_s$ and $f_{us}=1-T_{us}T_{su}$.
+In the Lean files, $\texttt{overlapNum}\ A\ u\ s$ equals $PT_{su}$,
+with the replaced row listed first. Laplace expansion shows that
+$(A_{ui}G_{ui})_{ui}$ is doubly stochastic and $T_{uu}=1$. In particular,
+writing $H[x,y]=x^\top H y$, we have
+\[
+ H^{us}A_s=G_u,\qquad H^{us}A_u=G_s,\qquad
+ H^{us}[A_u,A_s]=1,\quad H^{us}[A_u,A_u]=T_{us}.
+\]
+
+\begin{lemma}[Signature and curvature]
+For $u\ne s$, the form $H^{us}$ has at most one positive eigenvalue.
+In particular $f_{us}\ge0$.
+\end{lemma}
+\begin{proof}
+For any nonnegative table, freeze all but $d$ row positions. The
+permanent with vectors $x_1,\ldots,x_d$ in these positions is a symmetric
+multilinear form $J$. With $D_v=\sum_i v_i\partial_{z_i}$, its diagonal is
+\[
+ J[z,\ldots,z]=d!\left(\prod_{w\ \mathrm{frozen}} D_{A_w}\right)
+                    \prod_{i=1}^n z_i .
+\]
+Indeed each choice of distinct columns for the frozen rows leaves $d!$
+assignments of the remaining columns. This argument also works on a
+smaller column set after deleting columns.
+
+The polynomial on the right is real stable or identically zero.
+Here stability means nonvanishing when every coordinate has positive
+imaginary part. To see preservation under $D_v$, first take $v>0$
+coordinatewise. At such a complex point $z$, the univariate polynomial
+$g(t)=F(z+tv)$ for the preceding nonzero homogeneous polynomial $F$
+has its full degree since $F(v)>0$. Every root has strictly negative
+imaginary part. In positive degree $g'(0)/g(0)$ therefore has strictly
+negative imaginary part, by summing reciprocals of the negatives of
+the roots. The constant case gives the zero derivative. Approximation
+by $v+\varepsilon\mathbf{1}$ and Hurwitz's theorem give the assertion
+for $v\ge0$. Likewise $J[x+ty,\ldots,x+ty]$ has only real roots for
+real $x$ and nonnegative $y$ whenever $J[y,\ldots,y]>0$, first by
+stability and conjugation for $y>0$, then by a limit.
+
+For $d=2$ and the two positions $u,s$, $J=P H^{us}$. The discriminant
+gives $H[x,y]^2\ge H[x,x]H[y,y]$ for $y\ge0$ with $H[y,y]>0$.
+Such a $y$ exists, for instance $A_u+A_s$. The hyperplane
+$H[x,y]=0$ is nonpositive, which proves the signature assertion.
+The restriction to $A_u,A_s$ has Gram matrix
+$\left(\begin{smallmatrix}T_{us}&1\\1&T_{su}\end{smallmatrix}\right)$,
+whose determinant is nonpositive. The integral proof in
+\texttt{Stability.lean}, \texttt{Leading.lean}, \texttt{Lorentz.lean}
+and \texttt{Curvature.lean} uses Gaussian integer tests and a leading
+coefficient limit for zero entries.
+\end{proof}
+
+\paragraph{Swaps and strict positivity.}
+For distinct rows $u,s$ and distinct columns $i,j$ with
+$A_{ui}A_{sj}>0$, subtract one at $(u,i),(s,j)$ and add one at
+$(u,j),(s,i)$. Both margins are preserved. The linear change divided
+by $P$ is $G_{uj}-G_{ui}+G_{si}-G_{sj}$ and the quadratic change
+is $2H^{us}_{ij}$ since the diagonal vanishes. Local minimality gives
+\begin{equation}
+ p_{ui}+p_{sj}-p_{uj}-p_{si}\le 2kH^{us}_{ij}.
+ \label{eq:geometry-swap}
+\end{equation}
+The same inequality holds with equality at $i=j$. Averaging with
+weights $A_{sj}/k$ gives, whenever $A_{ui}>0$,
+\[
+ p_{ui}+1\le T_{su}+p_{si}+2G_{ui}.
+\]
+A second average with weights $A_{ui}/k$ yields
+$T_{su}+T_{us}\ge 2-2/k$.
+
+If $\varnothing\ne S\subsetneq [n]$ satisfied $|N(S)|=|S|$, the
+rows of $S$ would fill the columns of $N(S)$ completely. For
+$u\in S$, $s\notin S$, replacing either row by the other then leaves
+one block with more rows than available columns. Thus
+$T_{su}=T_{us}=0$, contradicting the last inequality.
+Consequently Hall's condition survives deletion of any row and any
+column. Every first minor is a positive integer, even at an unoccupied
+entry. In particular $PT_{us}\ge k$. These steps correspond to
+\texttt{Overlap.lean}, \texttt{OverlapBound.lean},
+\texttt{Separation.lean} and \texttt{Denominators.lean}.
+
+\begin{lemma}[Three-row cancellation]
+Let $I$ consist of three distinct rows, with
+$|T_{ij}-1|\le b<1$ for all distinct $i,j\in I$.
+For $v\in I$ let $V_v$ be the permanent divided by $P$ after all
+three positions are filled by $A_v$. For each ordering $(v,w,z)$ of
+$I$, set $B_{v,w,z}=T_{vz}^2/T_{wz}$. Then
+\[
+ 0\le B_{v,w,z}-V_v\le \frac{45b^2}{1-b}+\frac{54}{k}.
+\]
+The overlap hypothesis follows, for example, from
+$|p_{ji}-1|\le b$ for each $j\in I$ and each column $i$ in the
+union of the three supports.
+\end{lemma}
+\begin{proof}
+The last assertion follows by averaging with weights $A_{vi}/k$.
+Apply the quadratic inequality to $H^{zw}$ with vectors $A_v,A_w$.
+Its three evaluations are $V_v,T_{vz},T_{wz}$, so each difference
+is nonnegative.
+
+Write $S=\sum_{i\ne j\in I}T_{ij}$, summing over ordered pairs.
+Redistribute the $3k$ labelled units uniformly into three rows of
+size $k$. For any three distinct prescribed columns the expected
+product of their entries in the three rows is the product of the
+pooled column counts times $k^3/[(3k)(3k-1)(3k-2)]$, by sampling
+three distinct labels. In the multilinear expansion with the pooled
+row in all three positions there are six permutations of the original
+rows, three placements for each ordered single replacement, and three
+constant triples. Local minimality therefore gives
+\[
+ 6+3S+\sum_v V_v\ge (3k)(3k-1)(3k-2)/k^3\ge 27-27/k.
+\]
+For $U=T_{vz}$ and $D=T_{wz}$ use the exact identity
+$U^2/D=2U-D+(U-D)^2/D$. Summing the linear terms over the six
+orderings gives $S$. Moreover
+$T_{ij}+T_{ji}-2\le -(T_{ij}-1)(T_{ji}-1)\le b^2$
+by curvature. Hence
+\[
+ \sum_{(v,w,z)}(B_{v,w,z}-V_v)
+ \le 7(S-6)+\frac{24b^2}{1-b}+\frac{54}{k}
+ \le \frac{45b^2}{1-b}+\frac{54}{k}.
+\]
+This bounds each summand. See \texttt{TripleExpansion.lean},
+\texttt{TripleLinear.lean} and \texttt{Cancellation.lean}.
+\end{proof}
+
+\begin{proposition}[Directional estimates in degrees three and four]
+Let $J$ be the complementary form above of degree $d\in\{3,4\}$,
+$y\ge0$, and $a=J[y,\ldots,y]>0$. Use exponents inside brackets
+for repeated arguments. For signed vectors $x_i$, positive scales
+$\eta_i$ and $K\ge1$, suppose for every $i,j$, including $i=j$,
+\[
+ |J[y^{d-1},x_i]|\le Ka\eta_i,\qquad
+ |J[y^{d-2},x_i,x_j]|\le Ka\eta_i\eta_j .
+\]
+Then
+\[
+ |J[x_1,\ldots,x_d]|\le C_d K^d a\prod_i\eta_i,
+ \qquad C_3=10^{12},\quad C_4=10^{20}.
+\]
+\end{proposition}
+\begin{proof}
+For $z=\sum_i\epsilon_i x_i/\eta_i$ with $\epsilon_i\in\{-1,1\}$,
+real-rootedness gives $J[(ty+z)^d]=a\prod_{i=1}^d(t+\lambda_i)$
+with real $\lambda_i$. Comparing the first two coefficients gives
+\[
+ \left|\sum_i\lambda_i\right|\le d^2K,\qquad
+ \left|\sum_{i<j}\lambda_i\lambda_j\right|\le
+ \binom d2 d^2K.
+\]
+Thus $\sum_i\lambda_i^2\le(d^4+d^3(d-1))K^2\le 448K^2$.
+The constant coefficient has absolute value at most $a(22K)^d$.
+Multiplying the signed evaluations by $\prod_i\epsilon_i$ and averaging
+over all signs retains precisely $d!J[x_1,\ldots,x_d]/\prod_i\eta_i$,
+which proves the stated bounds.
+
+The integer argument in \texttt{TripleLaguerre.lean} shifts the cubic
+to eliminate its quadratic coefficient and tests the resulting
+Wronskian at rational points. \texttt{CubicDiagonal.lean} and
+\texttt{QuartDiagonal.lean} obtain diagonal bounds, and
+\texttt{TriMixed.lean} and \texttt{QuartMixed.lean} clear the direction
+scales before polarization. The estimates require the displayed
+first and second directional bounds at the table being tested.
+No local minimality of an interpolated table is assumed.
+\end{proof}

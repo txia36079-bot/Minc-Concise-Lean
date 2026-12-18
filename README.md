@@ -1,5 +1,7 @@
 # Minc 猜想 24 的大度数情形
 
+[英文修订稿 PDF](paper/main.pdf) · [LaTeX 源码及修订说明](paper/README.md) · [主定理](PBFinish.lean)
+
 本工程形式化精简稿《Minc’s Conjecture 24 for Large Degrees》定理 1.1 的两个结论。精简稿为文件名以 `_2_.pdf` 结尾的版本。没有形式化显式常数版的具体阈值。
 
 ## 复现
