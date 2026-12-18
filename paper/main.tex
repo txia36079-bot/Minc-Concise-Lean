@@ -14,11 +14,13 @@
 \newtheorem{remark}[theorem]{Remark}
 \setlength{\emergencystretch}{3em}
 \allowdisplaybreaks
-\title{Minc's Conjecture 24 for Large Degrees}
-\author{}
-\date{\small Revised manuscript}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Minc's Conjecture 24 for Large Degrees}}
 \begin{document}
-\maketitle
+\begin{center}
+  {\LARGE\bfseries Minc's Conjecture 24 for Large Degrees\par}
+\end{center}
+\medskip
 \begin{abstract}
 For all sufficiently large $k$, uniformly over $n\ge k$, every minimizer of
 the permanent among nonnegative integer matrices of order $n$ with all row
@@ -52,12 +54,34 @@ with
 \]
 \end{theorem}
 
-Fix $q$. Call $A$ a \emph{$q$-local minimum} if no such $B$ exists.
+Fix $q$. We call $A$ a \emph{$q$-local minimum} if every
+$B\in\Lambda_n^k$ differing from $A$ in at most $\lfloor k/q\rfloor$
+rows satisfies $\per B\ge\per A$.
 On the changed rows the sum in each column is automatically preserved.
 For any $\varepsilon>0$ take $q>1/\varepsilon$ to recover the uniform
 $o(k)$ statement. We take $k\ge 3q$ throughout the local argument.
 This permits two- and three-row moves. Larger moves require their own
-budget check. No threshold in the argument depends on $n$.
+budget check. All estimates are uniform in $n\ge k$. We write $X\ll Y$
+for $|X|\le C Y$ with an absolute constant, and use subscripts to
+indicate allowed dependencies. Limits in $k$ are taken with $q$ fixed.
+
+\paragraph{Proof strategy.}
+The proof proceeds by controlling the first minors at a local minimum.
+If these minors vary substantially on the support, we can find two groups
+of rows with little variation inside either group and a definite
+curvature gap between them. Sections~2--4 show how to exploit this gap.
+After averaging inside each group, the permanent after pooling the two groups
+is controlled by the variance of a tilted sum of Bernoulli variables.
+An exact sampling identity converts the continuous estimate into an
+integer move.
+
+The difficulty is to find enough rows at the right scale. Section~5
+uses a cancellation in each column to make the comparison error
+quadratic in the local deviation. Section~6 uses this gain to count
+rows in short intervals and to force uniformity on the support.
+Section~7 then compares a repeated entry with a nearby zero. Integrality
+forces a normalized difference of at least $3-o(1)$, whereas a
+two-row swap bounds it above by $2+o(1)$.
 
 \input{geometry}
 \input{path}

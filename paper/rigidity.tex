@@ -1,318 +1,175 @@
 \section{Rigidity after support compression}
 
-Fix $q\ge1$ and take $k\ge3q$, $n\ge k$. Let $A$ be a $q$-local
-minimum and $P=\per A$. We use the conclusion of
-Proposition~\ref{prop:selection} in its integer
-normalization. Thus there is an integer $e>0$ such that
-\begin{equation}\label{rig:small}
-\begin{gathered}
-  |Pp_{vj}-P|\le e\quad(A_{vj}>0),\qquad
-  5\cdot10^{14}e\le P,\qquad P^2\le ke^2,\\
-  10^{50}ke^3\le P^3,\qquad 10^{50}k^2e^5\le P^5 .
-\end{gathered}
-\end{equation}
-The two directed overlaps are $T_{su}=A_s^\top G_u$ and
-$T_{us}=A_u^\top G_s$.
-We work with the original rows throughout. This permits the use of
-$z_j^2\ge |z_j|$ without an approximation to the integer row difference.
-
-\begin{lemma}[Localization]\label{rig:loc}
-If $A_{ui}\ge2$, there are a row $s$ and a radius $r$ such that
+Fix $q$ and let $A$ be a $q$-local minimum. All estimates below are
+uniform in $n\ge k$, with constants allowed to depend on $q$.
+By Proposition~\ref{prop:selection} and Lemma~\ref{lem:sel-local},
 \[
- A_{si}=0,\qquad |P T_{su}-P|\le r\le e,\qquad
- 10^{20}kre\le P^2 .
+ \eta:=\max\{\delta,k^{-1/2}\}=O(k^{-1/2}),\qquad
+ m:=\max_{v,j}A_{vj}=O(k\eta^2)=O(1).
 \]
+Suppose $A_{ui}\ge2$. We first find a zero in column $i$ with
+overlaps controlled to order $k^{-1}$.
+
+\begin{lemma}\label{rig:loc}
+There exists a row $s$ with $A_{si}=0$ and
+$|T_{us}-1|+|T_{su}-1|=O(k^{-1})$.
 \end{lemma}
 \begin{proof}
-Put $m=\max_{v,j} A_{vj}$. Lemma~\ref{lem:sel-local}
-with $\eta=e/P$ gives $P^2m\le4\cdot10^6ke^2$.
-Every first minor is a positive integer, so $P\ge k$ by row
-expansion and $P\le P^2/k\le e^2$. Choose
-$L=\lfloor10^{17}e^2/P\rfloor+1$, so
-$10^{17}e^2\le PL\le2\cdot10^{17}e^2$.
-Set $R=12Lm$ and $r=10R$. Then
-$P^3r\le 9.6\cdot10^{25}ke^4$.
-The last two inequalities in \eqref{rig:small} give $r\le e$ and
-$10^{20}kre\le P^2$, respectively. Also $P/k\le R$.
+Put $a_v=T_{uv}-1$, so $a_u=0$. Choose $L=C\eta^2$ with $C>0$
+large enough to bound the error in \eqref{eq:sel-edge} by $L$.
+Then $R=12mL=O(k^{-1})\le\eta$ for large $k$.
+By Lemma~\ref{lem:band-count}, each crossed threshold $|t|\le R$
+has at least $k/(2m)$ rows with $|a_v-t|\le2L$.
 
-Consider the integer levels $b_v=P(T_{uv}-1)$, with $b_u=0$.
-For an integer $|t|\le R$ separating nonempty sets
-$S=\{v:b_v\ge t\}$ and $S'=\{w:b_w<t\}$, put
-$D_t=\{v:|b_v-t|\le2L\}$. We claim that $2m|D_t|\ge k$.
-Indeed, for $v\in S$, $w\in S'$ sharing column $j$, the shared-column
-comparison \eqref{eq:sel-edge} with the same $\eta$ gives
-\[
- \left|P(p_{vj}-p_{wj})-(b_v-b_w)\right|
- \le 10^{17}e^2/P\le L .
-\]
-Its one-sided hypotheses hold since $b_v\ge-e$ and $b_w\le e$.
-Consequently $P(p_{vj}-p_{wj})\ge-L$ everywhere across the cut,
-and it is at least $L$ unless both endpoints belong to $D_t$.
-
-Give each such triple $(v,w,j)$ weight $A_{vj}A_{wj}$.
-The weighted sum of $p_{vj}-p_{wj}$ is zero. Indeed, the terms
-with both rows in $S$ cancel, and summing over all $w$ gives zero
-by the row and column Laplace identities and regularity.
-The total crossing weight $C$ is positive. Otherwise the rows in
-$S$ would fill all their neighbouring columns, giving
-$k|S|=k|N(S)|$ in contradiction to strict Hall. Thus the weight $C_t$ with both endpoints
-in $D_t$ satisfies $C\le2C_t$. In each column let $x,y$ be its
-two side masses and $x',y'$ their restrictions to $D_t$. Since
-$x+y=k$,
-\[
- kx'y'\le xy(x'+y')\le xy\,m|D_t|.
-\]
-Summing gives $kC_t\le m|D_t|C$, as claimed.
-
-If every level is in $[-R,R]$, this interval contains all $n\ge k$
-rows. If a level exceeds $R$, use the $2m$ disjoint bands centred at
-$(6j+2)L$ for $0\le j<2m$. Each cut is crossed, and all bands lie
-in $[0,R]$. For a level below $-R$ use the reflected centres.
-Hence at least $k$ rows satisfy $|b_v|\le R$. Column $i$ has at most
-$k-1$ positive entries, so some such row $s$ has $A_{si}=0$.
-We have obtained $|PT_{us}-P|\le R$. Finally
-$T_{su}+T_{us}\ge2-2/k$ by the averaged swap inequality, and
-$T_{su}T_{us}\le1$ by curvature. Since $P/k\le R\le P/10$,
-these imply $|PT_{su}-P|\le10R$.
+If all levels are in $[-R,R]$, this interval contains $n\ge k$ rows.
+If a level exceeds $R$, the $2m$ thresholds $(6j+2)L$, $0\le j<2m$,
+are crossed because $a_u=0$. Their disjoint bands lie in $[0,R]$
+and contain at least $k$ rows altogether. Use the reflected thresholds
+if a level is below $-R$. Since column $i$ has at most $k-1$ positive
+entries, some $s$ in the interval satisfies $A_{si}=0$.
+Finally $2-2/k-T_{us}\le T_{su}\le1/T_{us}$ gives the reverse bound.
 \end{proof}
 
-\subsection*{The coordinate estimate at the integer scale}
-Fix the rows in Lemma~\ref{rig:loc}. Write $d=PT_{su}$,
-$C_j=PG_{uj}$, $C'_j=PG_{sj}$ and $D=PH^{us}$.
-For vectors $x,y$ write $D(x,y)=x^\top D y$. Define
+\subsection*{A coordinate estimate for the original rows}
+
+Use the notation of Lemma~\ref{lem:column-equation} for $u,s$, with
+$d_s=T_{su}=1+O(k^{-1})$. Define
 \[
- M(x,y)=D(A_s,x)D(A_s,y)-dD(x,y),\qquad
- S=A^\top A,\qquad z=A_u-A_s .
+ z=A_u-A_s,\qquad J=\operatorname{supp}A_u\cup\operatorname{supp}A_s,
+ \qquad S=k^{-2}A^\top A,\qquad M(x,y)=k^2N(Dx,Dy).
 \]
-Here $D(A_s,x)=C^\top x$ and $D(A_s,A_s)=d>0$. The signature
-inequality makes $M$ positive semidefinite. In particular
+Here $D=\operatorname{diag}(G_u)$ and the seminorm
+$\|y\|_M=\sqrt{M(y,y)}$ is well defined. Since $M(A_s,y)=0$,
 \begin{equation}\label{rig:tilt}
- M(z,z)=P^2 f_{us},\qquad M(e_j,z)=P C_j-d C'_j=:\tau_j,
- \qquad M(A_s,y)=0 .
+ M(z,z)=k^2f_{us},\qquad M(e_j,z)=k^2(G_{uj}-d_s G_{sj}).
 \end{equation}
-Here $e_j$ denotes the $j$th coordinate vector. Put
-$J=\operatorname{supp} A_u\cup\operatorname{supp} A_s$ and define
-\[
- R_j(y)=k^2M(e_j,y)-M(Se_j,y)-P^2 y_j,\qquad
- R(x,y)=\sum_j x_j R_j(y).
-\]
-\paragraph{Uniform bounds on the two supports.}
-Write $\epsilon=e/P$. Use the notation of
-Lemma~\ref{lem:column-equation}, distinguishing the diagonal matrix
-$D_0=\operatorname{diag}(G_u)$ from the present $D$. Thus
-\[
- d_t=T_{tu},\quad d_s=d/P,\quad
- \alpha_t=D_0 A_t/d_t,\quad M(x,y)=P^2N(D_0x,D_0y).
-\]
-The averaged swap inequality gives
-$f_{us}\le(d_s-1)^2+2d_s/k\le9\epsilon^2$.
-By Cauchy--Schwarz for $N$ and $N[\beta]=f_{us}$,
-$|1-d_sG_{sj}/G_{uj}|\le3\epsilon$ for every $j$.
-Thus the support bound for either $u$ or $s$ gives
-\begin{equation}\label{rig:cells}
- |p_{uj}-1|\le10\epsilon\qquad(j\in J).
-\end{equation}
+The averaged swap bound gives
+$f_{us}\le(d_s-1)^2+2d_s/k=O(k^{-1})$.
 
-If $j\in J$ and $A_{tj}>0$, row $t$ shares a column with $u$ or $s$.
-Two distinct rows sharing a column have both directed overlaps
-at least $1-2\epsilon-2(1+\epsilon)/k\ge1-3\epsilon$ by the
-first averaged swap inequality in both orders, and at most
-$1+4\epsilon$ by curvature. We use $T_{tt}=1$.
-Averaging $|G_{ul}-d_sG_{sl}|\le3\epsilon G_{ul}$
-against $A_{tl}$ gives
-\[
- |T_{tu}-d_sT_{ts}|\le3\epsilon T_{tu}.
-\]
-When either $T_{tu}$ or $T_{ts}$ is within $4\epsilon$ of one,
-the other is within $10\epsilon$, by dividing by $d_s$ or by
-$1\pm3\epsilon$. For the reverse directions use
-$2-2/k-T_{tw}\le T_{wt}\le1/T_{tw}$.
-Thus all directed overlaps among $u,s,t$ are within $100\epsilon$
-of one.
+For clarity we verify the uniformity of the column estimates on $J$.
+Cauchy--Schwarz for $N$ gives
+$|1-d_sG_{sl}/G_{ul}|\le\sqrt{f_{us}}=O(k^{-1/2})$
+for every $l$. Hence $p_{uj}=1+O(k^{-1/2})$ for $j\in J$,
+using the support bound for whichever row has a positive entry.
+If $A_{tj}>0$ at such a column, $t$ shares a column with $u$ or $s$.
+Two rows sharing a column have both directed overlaps
+$1+O(k^{-1/2})$ by the averaged swap inequality in both orders
+and curvature. Averaging the preceding ratio estimate against
+$A_{tl}G_{ul}$ yields
+$|T_{tu}-d_s T_{ts}|\le O(k^{-1/2})T_{tu}$.
+Thus both $T_{tu}$ and $T_{ts}$ are $1+O(k^{-1/2})$.
+The reverse overlaps satisfy the same estimate by the inequalities
+at the end of Lemma~\ref{rig:loc}.
 
-Take $\chi=2000\epsilon$. For $t\ne u,s$ the three-row
-estimate in Section~\ref{sec:column-cancellation} gives
-$N[\alpha_t]\le\chi^2$. For $u,s$ this follows from
-$N[\beta]=f_{us}$ and $N[\alpha]=0$. In particular
+The three-row estimate in Section~\ref{sec:column-cancellation}
+now gives $N[\alpha_t]=O(k^{-1})$ for $t\notin\{u,s\}$ contributing
+to column $j$. This holds for $u,s$ as well, since
+$N[\beta]=f_{us}$ and $N[\alpha]=0$. Consequently
 \begin{equation}\label{rig:rows}
- \sqrt{M(A_t,A_t)}\le P d_t\chi\le4000e,\qquad
- |D(A_s,A_t)-P|\le100e
- \quad(A_{tj}>0,\ j\in J).
-\end{equation}
-
-\paragraph{Weights in the column equation.}
-Fix $j\in J$ and use $I_j,L_j,Q_j,q_j^*$ from
-Lemma~\ref{lem:column-equation}. We have
-$A_{uj}+A_{sj}\le 2m\le 8\cdot10^6 k\epsilon^2<k$, so $I_j$
-is nonempty. Set $p=p_{uj}$ and $\eta_t=(N\alpha_t)_j$.
-Then $|\eta_t|\le\chi$ and the formula for $L_j$ gives
-\[
- \frac{(1-10\epsilon)(1-8\cdot10^6\epsilon^2)}
- {(1+100\epsilon)(1+\chi)}
- \le L_j\le
- \frac{1+10\epsilon}{(1-100\epsilon)(1-\chi)} .
-\]
-Consequently $|L_j-1|\le3000\epsilon$,
-$|Q_j-1|\le3000\epsilon$, and
-$0\le\alpha_j=G_{uj}A_{sj}/d_s\le 8\cdot10^6\epsilon^2$,
-where $\alpha=\alpha_s$. Write $B_j=Q_j-\alpha_j$.
-Then $|B_j-1|\le4000\epsilon$ and $B_j\ge1/2$.
-For $l\ne j$ the column equation at $e_l$ gives
-\[
- |B_jN_{jl}+\alpha_j|
- \le Q_j\chi+60\chi^2\sqrt{L_j}\le3000\epsilon .
-\]
-Hence $|N_{jl}|\le7000\epsilon$. For $j,l\in J$ distinct,
-\begin{equation}\label{rig:second}
- k^2 H^{us}_{jl}=\frac{p_{uj}p_{ul}}{d_s}(1-N_{jl})
- \le 1+10^5\epsilon .
+ \|A_t\|_M=k d_t\sqrt{N[\alpha_t]}=O(\sqrt k),\qquad
+ G_u^\top A_t=d_t=1+O(k^{-1/2})
+ \quad(j\in J,\ A_{tj}>0).
 \end{equation}
 
 \begin{lemma}\label{rig:tests}
-Put $E=\lfloor10^{25}ke^3/P\rfloor+1$.
-For $i,a\in J$ and $v=e_i-e_a$ one has, for every $j\in J$,
+For $j\in J$ define $\rho_j(y)=M(e_j-Se_j,y)-y_j$.
+Uniformly for vectors satisfying
 \[
- |R_j(z)|\le E,\qquad |R_j(Sz)|\le k^2E,\qquad
- |R_j(Sv)|\le kE .
+ \|y\|_\infty=O(1),\qquad \|y\|_M=O(\sqrt k),\qquad
+ |G_u^\top y|=O(k^{-1/2}),
 \]
-Moreover
-\[
- M(Sv,Sv)+P^2\|Av\|_2^2\le 6408000000\,k^2e^2 .
-\]
+one has $\rho_j(y)=O(k^{-1/2})$.
+Moreover $k^2H^{us}_{jl}=1+O(k^{-1/2})$ for distinct $j,l\in J$.
 \end{lemma}
 \begin{proof}
-For arbitrary $y$ put $g=\sqrt{M(y,y)}$,
-$B_0=|D(A_s,y)|$ and $l=|y_j|$. Denote the remainder in
-\eqref{eq:column-exact} by $\mathcal R_j$ to distinguish it from
-the present $R_j$. Apply that equation to $D_0y$ and multiply by
-$k^2 P^2 G_{uj}/B_j$. Using
-$\mathbf1^\top D_0 y=D(A_s,y)/P$ gives the exact identity
+The two omitted rows contribute at most $2m=O(1)$ units to column
+$j$, so $I_j$ is nonempty. In Lemma~\ref{lem:column-equation}
+take $\chi=O(k^{-1/2})$ as above. Write $p=p_{uj}$,
+$b_t=(N\alpha_t)_j$ and $B_j=Q_j-\alpha_j$.
+Since $\alpha_{tj}=pA_{tj}/(kd_t)$, $|b_t|\le\chi$ and
+$\sum_{t\in I_j}A_{tj}=k-O(1)$, we have
+\[
+ L_j=1+O(k^{-1/2}),\qquad Q_j=1+O(k^{-1/2}),\qquad
+ \alpha_j=O(k^{-1}),\qquad B_j=1+O(k^{-1/2}).
+\]
+Apply \eqref{eq:column-exact} to $e_l$ for $l\ne j$.
+Cauchy--Schwarz gives $|(q_j^*)^\top Ne_l|\le Q_j\chi$,
+so $N_{jl}=O(k^{-1/2})$. For $l\in J$ this proves the second
+assertion by $k^2H^{us}_{jl}=p_{uj}p_{ul}(1-N_{jl})/d_s$.
+
+Next apply \eqref{eq:column-exact} to $Dy$ and multiply by
+$kp/B_j$. Since $\mathbf1^\top Dy=G_u^\top y$ and
+$N(\alpha_t,Dy)=M(A_t,y)/(k^2d_t)$, this gives
 \begin{align*}
- R_j(y)
-  ={}&P^2(p^2/B_j-1)y_j
-     -\frac{kp\alpha_j P}{B_j}D(A_s,y)
-     +\frac{kpP^2}{B_j}\mathcal R_j(D_0y)\\
-    &+\sum_{t\in I_j} A_{tj}(w_t-1)M(A_t,y)
-      -\sum_{t\in\{u,s\}} A_{tj}M(A_t,y),\\
- w_t={}&\frac{p^2}{B_jL_jd_t^2(1-\eta_t)^2}.
+ M(e_j,y)
+ &=\frac{p^2}{B_j}y_j-\frac{kp\alpha_j}{B_j}G_u^\top y
+   +\frac{kp}{B_j}R_j(Dy)\\
+ &\quad+\frac1{k^2}\sum_{t\in I_j}A_{tj}
+ \frac{p^2}{B_jL_jd_t^2(1-b_t)^2}M(A_t,y).
 \end{align*}
-Indeed $(q_j^*)^\top ND_0y$ is the sum of
-$\alpha_{tj}M(A_t,y)/(L_j(1-\eta_t)^2d_tP^2)$, while
-$Se_j=\sum_t A_{tj} A_t$. Thus the last sum keeps track of both
-rows omitted from $I_j$.
-
-If positive factors $1+x_i$ satisfy
-$\sum |x_i|\le h<1/2$, their product lies in
-$[1-h,(1-h)^{-1}]$, by multiplying the lower bounds and using
-$1+|x_i|\le(1-|x_i|)^{-1}$. The same interval holds if any factors
-are inverted. Thus $|p^2/B_j-1|\le10^4\epsilon$ and
-$|w_t-1|\le 3\cdot10^4\epsilon$.
-The remainder is at most $60\chi^2\sqrt{L_j}\,g/P$.
-Also $|M(A_t,y)|\le4000e g$ by \eqref{rig:rows}.
-Using $p/B_j\le 2$ and $2m/k\le8\cdot10^6\epsilon^2$ gives
-\[
- |R_j(y)|\le 10^4 P^2\epsilon l
-       +2\cdot10^7 kP\epsilon^2 B_0
-       +10^9 kP\epsilon^2 g .
-\]
-In the last coefficient, the remainder contributes at most
-$6\cdot10^8$, the weight errors at most $1.2\cdot10^8$,
-and the two omitted rows at most $3.2\cdot10^{10}\epsilon$.
-This calculation keeps the small weight errors multiplied by
-a small seminorm, as required for cubic accuracy.
-
-For $(y,\lambda)=(z,1),(Sz,k^2),(Sv,k)$ we have
-\[
- g\le80000\lambda e,\qquad B_0\le2000\lambda e,
- \qquad l\le2\lambda m.
-\]
-Indeed for $z$ use \eqref{rig:tilt}, $P^2 f_{us}\le9e^2$
-and $D(A_s,z)=P-d$. For each $j\in J$, sum \eqref{rig:rows}
-against $A_{tj}$ and use the column sum to obtain
-\[
- \sqrt{M(Se_j,Se_j)}\le4000ke,\qquad
- |D(A_s,Se_j)-kP|\le100ke.
-\]
-Apply the seminorm triangle inequality and subtract the common
-$kP$ using $\sum z_j=\sum v_j=0$.
-Now $\|z\|_1\le2k$, $\|v\|_1\le2$, and
-$0\le S_{ij}\le km$. These give precisely the stated bounds.
-Also $P^2\|Av\|_2^2\le2kmP^2\le8\cdot10^6k^2e^2$,
-which proves the last assertion.
-Substitution in the pointwise estimate and $P^2m\le4\cdot10^6ke^2$
-give $P|R_j(y)|\le10^{25}\lambda ke^3\le\lambda PE$.
+The first line is $y_j+O(k^{-1/2})$, since
+$|R_j(Dy)|=O(\chi^2\|y\|_M/k)=O(k^{-3/2})$.
+The fraction in the sum is $1+O(k^{-1/2})$, while
+$|M(A_t,y)|=O(k)$ by \eqref{rig:rows}. Replacing the fraction by
+one costs $O(k^{-1/2})$ after summation, and restoring the omitted
+rows costs $O(k^{-1})$. The resulting sum is $M(Se_j,y)$.
 \end{proof}
 
-\begin{proposition}[Microscopic rigidity]
-Under \eqref{rig:small}, no entry of $A$ can be at least two.
-\end{proposition}
-\begin{proof}
-Suppose $A_{ui}\ge2$ and choose $s$ by Lemma~\ref{rig:loc}.
-Then $z_i\ge2$ and $\sum_jz_j=0$, so choose $a$ with $z_a\le-1$.
-Put $v=e_i-e_a$. In particular $i,a\in J$.
+\subsection*{Energy and the integer gap}
 
-For every $z_j>0>z_l$, the one-unit exchange is feasible.
-The local second-minor estimate and the swap inequality give
+Choose $a$ with $z_a\le-1$, possible since $z_i\ge2$ and
+$\sum_jz_j=0$. Put $v=e_i-e_a$. The three vectors
+$z,Sz,kSv$ meet the hypotheses of Lemma~\ref{rig:tests}.
+Indeed $|z_j|\le m$, $\|z\|_M=k\sqrt{f_{us}}=O(\sqrt k)$
+and $G_u^\top z=1-d_s$. For $j\in J$, summing
+\eqref{rig:rows} with weights $A_{tj}/k^2$ gives
+\[
+ \|Se_j\|_M=O(k^{-1/2}),\qquad
+ G_u^\top Se_j=k^{-1}+O(k^{-3/2}),\qquad
+ \|Se_j\|_\infty\le m/k .
+\]
+Both $z$ and $kv$ have zero sum, support in $J$ and $\ell^1$ norm
+at most $2k$. The common term $k^{-1}$ therefore cancels.
+
+For each $z_j>0>z_l$ the exchange in \eqref{eq:geometry-swap} is
+feasible, giving
 \begin{equation}\label{rig:swap}
- k^2(C_j-C'_j-C_l+C'_l)\le 2k^2D_{jl}
- \le2P+200000e .
+ k^2(G_{uj}-G_{sj}-G_{ul}+G_{sl})
+ \le2k^2H^{us}_{jl}=2+O(k^{-1/2}).
 \end{equation}
-Here we used \eqref{eq:geometry-swap} and \eqref{rig:second}.
-Pair the $t=\sum_{z_j>0}z_j$
-positive units with the negative units. Then $t\le k$ and
-$\|z\|_2^2\ge2t$. The paired sum on the left of \eqref{rig:swap}
-is $k^2(2P-d-PT_{us})$. Using
-$P^2 f_{us}=(d-P)^2+d(2P-d-PT_{us})$ gives
-\begin{equation}\label{rig:excess}
- k^2 M(z,z)-P^2\|z\|_2^2
- \le k^2 r^2+(2r+400000e)Pk .
-\end{equation}
-Indeed multiply the paired inequality by $d>0$, bound
-$d\le P+r\le2P$, and subtract $2P^2t$.
+Pair the $t=\sum_{z_j>0}z_j\le k$ positive integer units with the
+negative units. Summation yields
+$k^2(2-d_s-T_{us})\le 2t+O(\sqrt k)$.
+By $f_{us}=(d_s-1)^2+d_s(2-d_s-T_{us})$,
+$d_s=1+O(k^{-1})$ and $\|z\|_2^2\ge\|z\|_1=2t$, we obtain
+\[
+ M(z,z)-\|z\|_2^2\le O(\sqrt k).
+\]
 
-Define the positive semidefinite form
-$\mathcal C(x,y)=M(Sx,Sy)+P^2(Ax)^\top Ay$.
-By expanding $R(x,y)$ and using symmetry we get the exact identities
+Write $\rho(x,y)=\sum_j x_j\rho_j(y)$ and introduce the positive
+semidefinite form
+$\mathcal C(x,y)=M(Sx,Sy)+x^\top Sy$.
+Expansion and symmetry give
 \begin{align*}
- \mathcal C(z,z)&=k^2\bigl(k^2M(z,z)-P^2\|z\|_2^2\bigr)
-                 -k^2R(z,z)-R(z,Sz),\\
- k^2M(z,Sv)&=\mathcal C(z,v)+R(z,Sv).
+ \mathcal C(z,z)&=M(z,z)-\|z\|_2^2-\rho(z,z)-\rho(z,Sz),\\
+ M(z,Sv)&=\mathcal C(z,v)+\rho(z,Sv).
 \end{align*}
-Only coordinates of $J$ enter these errors. Lemma~\ref{rig:tests}
-and \eqref{rig:excess} now yield
-\begin{align*}
- \mathcal C(z,z)&\le X:=k^2\bigl(k^2r^2+(2r+400000e)Pk\bigr)+4k^3 E,\\
- \mathcal C(v,v)&\le Y:=6408000000\,k^2e^2,\qquad
- |R(z,Sv)|\le2k^2 E .
-\end{align*}
-Since $ke^2\ge P^2$ and $e\ge1$, rounding gives
-$E\le2\cdot10^{25}ke^3/P$. Thus \eqref{rig:small} gives
-$16E\le P^2$ and $10^{20}kEe^2\le P^4$. To check the product
-estimate explicitly, divide $128XY$ by $k^4$. The result is
-\[
- 820224000000\bigl((kre)^2+(2r+400000e)Pke^2+4kEe^2\bigr)
- \le P^4
-\]
-by localization, $r\le e$ and \eqref{rig:small}.
-Cauchy--Schwarz gives $|\mathcal C(z,v)|\le\sqrt{2XY}
-\le k^2P^2/8$, where the factor two allows separate applications
-to the two summands. The second identity therefore implies
-$|M(z,Sv)|\le P^2/4$.
+The first two errors are $O(\sqrt k)$ by the coordinate estimate
+and $\|z\|_1\le2k$. Thus $\mathcal C(z,z)=O(\sqrt k)$.
+Also $\mathcal C(v,v)=O(k^{-1})$ by the bounds on $Se_j$.
+Cauchy--Schwarz gives $|\mathcal C(z,v)|=O(k^{-1/4})$.
+Testing with $kSv$ gives $|\rho(z,Sv)|=O(k^{-1/2})$.
+In particular $M(z,Sv)=o(1)$.
 
-Finally subtract $R_a(z)$ from $R_i(z)$ and use \eqref{rig:tilt}.
-It follows that
+Subtracting the two coordinate equations for $z$ yields
 \[
- k^2(\tau_i-\tau_a)
- = P^2(z_i-z_a)+M(Sv,z)+R_i(z)-R_a(z)
- \ge (3-1/4-1/8)P^2 .
+ M(v,z)=z_i-z_a+M(Sv,z)+\rho_i(z)-\rho_a(z)\ge3-o(1).
 \]
-On the other hand the exact relation
-$\tau_j=d(C_j-C'_j)+(P-d)C_j$, together with
-$k|C_i-C_a|\le2000e$, gives by \eqref{rig:swap}
+But \eqref{rig:tilt} gives
 \[
- k^2(\tau_i-\tau_a)
- \le (P+r)(2P+200000e)+2000kre
- \le \tfrac94 P^2 .
+ M(v,z)=d_s k^2(G_{ui}-G_{si}-G_{ua}+G_{sa})
+             +(1-d_s)k(p_{ui}-p_{ua}).
 \]
-This contradicts $3-1/4-1/8>9/4$.
-\end{proof}
+The last term is $O(k^{-1/2})$ since $i,a\in J$.
+By \eqref{rig:swap} the first term is at most $2+O(k^{-1/2})$.
+This contradicts the lower bound for sufficiently large $k$.

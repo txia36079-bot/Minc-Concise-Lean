@@ -181,17 +181,19 @@ On an arc $v\to w$, take $R=G_{wi}/G_{vi}$. If $R<1$, then
 Thus $R\ge1-\sqrt{2/k}\ge1-1/d$, also true for $R\ge1$.
 Between two vertices on opposite sides of our cycle one can travel
 in either direction in at most two steps. Multiplication and
-$(1-1/d)^2\ge1-2/d$ finish the proof.
+$(1-1/d)^2\ge1-2/d$ finish the proof. In particular, taking
+$d=\lfloor\sqrt{k/2}\rfloor$ for large $k$ gives a crossing pair
+with $\max_i|\log(G_{wi}/G_{vi})|=O(k^{-1/2})$ uniformly in $n$.
 \end{proof}
 
-\begin{lemma}[Three-row cancellation]
+\begin{lemma}[Three-row cancellation]\label{lem:geometry-three}
 Let $I$ consist of three distinct rows, with
-$|T_{ij}-1|\le b<1$ for all distinct $i,j\in I$.
+$|T_{ij}-1|\le b\le 1/2$ for all distinct $i,j\in I$.
 For $v\in I$ let $V_v$ be the permanent divided by $P$ after all
 three positions are filled by $A_v$. For each ordering $(v,w,z)$ of
 $I$, set $B_{v,w,z}=T_{vz}^2/T_{wz}$. Then
 \[
- 0\le B_{v,w,z}-V_v\le \frac{45b^2}{1-b}+\frac{54}{k}.
+ 0\le B_{v,w,z}-V_v\ll b^2+k^{-1}.
 \]
 The overlap hypothesis follows, for example, from
 $|p_{ji}-1|\le b$ for each $j\in I$ and each column $i$ in the
@@ -203,34 +205,37 @@ Apply the quadratic inequality to $H^{zw}$ with vectors $A_v,A_w$.
 Its three evaluations are $V_v,T_{vz},T_{wz}$, so each difference
 is nonnegative.
 
-Write $S=\sum_{i\ne j\in I}T_{ij}$, summing over ordered pairs.
-Redistribute the $3k$ labelled units uniformly into three rows of
-size $k$. For any three distinct prescribed columns the expected
-product of their entries in the three rows is the product of the
-pooled column counts times $k^3/[(3k)(3k-1)(3k-2)]$, by sampling
-three distinct labels. In the multilinear expansion with the pooled
-row in all three positions there are six permutations of the original
-rows, three placements for each ordered single replacement, and three
-constant triples. Local minimality therefore gives
+Write $S=\sum_{i,j\in I,\ i\ne j}T_{ij}$ and $V=\sum_{v\in I}V_v$.
+Label the $3k$ units in these rows and permute them uniformly among
+three sets of $k$ slots, leaving all other rows fixed. For distinct
+prescribed columns $i,j,l$, a choice of one unit from each gives
+three different labels. The probability that these labels enter
+their respective prescribed rows is $k^3/((3k)(3k-1)(3k-2))$.
+Summing over the choices and then over the permanent expansion
+therefore gives this factor times the permanent with each of the
+three rows replaced by their sum. Expanding those sums gives six
+permutations of the original rows, three placements for each ordered
+single replacement, and three constant triples. Every outcome of
+the redistribution is admissible since $3q\le k$. Thus
 \[
- 6+3S+\sum_v V_v\ge (3k)(3k-1)(3k-2)/k^3\ge 27-27/k.
+ 6+3S+V\ge (3k)(3k-1)(3k-2)/k^3=27+O(k^{-1}).
 \]
-For $U=T_{vz}$ and $D=T_{wz}$ use the exact identity
-$U^2/D=2U-D+(U-D)^2/D$. Summing the linear terms over the six
-orderings gives $S$. Moreover
-$T_{ij}+T_{ji}-2\le -(T_{ij}-1)(T_{ji}-1)\le b^2$
-by curvature. Hence
+For $U=T_{vz}$ and $D=T_{wz}$ write
+$U^2/D=2U-D+(U-D)^2/D$. Each ordered overlap occurs once as
+$U$ and once as $D$ among the six orderings. Each remainder is
+$O(b^2)$ since $D\ge1/2$. Moreover
+$T_{ij}+T_{ji}-2\le -(T_{ij}-1)(T_{ji}-1)\le b^2$ by curvature.
+Combining $S\le6+3b^2$ with the lower bound on $V$ gives
 \[
- \sum_{(v,w,z)}(B_{v,w,z}-V_v)
- \le 7(S-6)+\frac{24b^2}{1-b}+\frac{54}{k}
- \le \frac{45b^2}{1-b}+\frac{54}{k}.
+ 0\le\sum_{(v,w,z)}(B_{v,w,z}-V_v)
+ =S-2V+O(b^2)
+ \le 7(S-6)+O(b^2+k^{-1})\ll b^2+k^{-1}.
 \]
-Here every ordered overlap occurs once as $U$ and once as $D$.
-Each of the six squared remainders is at most $4b^2/(1-b)$, and
-$S-6\le3b^2$. Nonnegativity now bounds each summand.
+All summands are nonnegative, so this bounds each of them.
 \end{proof}
 
 \begin{proposition}[Directional estimates in degrees three and four]
+\label{prop:geometry-direction}
 Let $J$ be the complementary form above of degree $d\in\{3,4\}$,
 $y\ge0$, and $a=J[y,\ldots,y]>0$. Use exponents inside brackets
 for repeated arguments. For signed vectors $x_i$, positive scales
@@ -241,8 +246,7 @@ $\eta_i$ and $K\ge1$, suppose for every $i,j$, including $i=j$,
 \]
 Then
 \[
- |J[x_1,\ldots,x_d]|\le C_d K^d a\prod_i\eta_i,
- \qquad C_3=10^{12},\quad C_4=10^{20}.
+ |J[x_1,\ldots,x_d]|\ll K^d a\prod_{i=1}^d\eta_i .
 \]
 \end{proposition}
 \begin{proof}
@@ -254,13 +258,21 @@ with real $\lambda_i$. Comparing the first two coefficients gives
  \left|\sum_{i<j}\lambda_i\lambda_j\right|\le
  \binom d2 d^2K.
 \]
-Thus $\sum_i\lambda_i^2\le(d^4+d^3(d-1))K^2\le 448K^2$.
-The constant coefficient has absolute value at most $a(22K)^d$.
-Multiplying the signed evaluations by $\prod_i\epsilon_i$ and averaging
-over all signs retains precisely $d!J[x_1,\ldots,x_d]/\prod_i\eta_i$,
-which proves the stated bounds.
-
-The estimates require the displayed
-first and second directional bounds at the table being tested.
-No local minimality of an interpolated table is assumed.
+Since $K\ge1$ and $d\le4$, the identity
+\[
+ \sum_i\lambda_i^2=\left(\sum_i\lambda_i\right)^2
+                         -2\sum_{i<j}\lambda_i\lambda_j
+\]
+gives $|\lambda_i|\ll K$. The constant term is therefore
+$J[z^d]=O(aK^d)$ for every choice of signs. Multiply by
+$\prod_i\epsilon_i$ and average uniformly over the signs.
+Only monomials in which each sign occurs an odd number of times
+before multiplication survive. Since the total degree is $d$, each
+occurs exactly once. The average equals
+$d!J[x_1,\ldots,x_d]/\prod_i\eta_i$, proving the claim.
 \end{proof}
+
+The proposition is homogeneous in $J$ and so applies to any positive
+normalization of the complementary form. Its hypotheses concern the
+table being evaluated. In particular it applies along an interpolation
+without assuming local minimality at intermediate times.

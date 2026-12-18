@@ -1,34 +1,36 @@
 \section{Two constant groups and the adjacent-mode tilt}\label{sec:tilt}
-\begin{proposition}[TwoPointDrop]\label{two-point}
-For every $R\ge1$ there exists $M=M(R)$ with the following property.
+\begin{proposition}[Averaging two constant groups]\label{two-point}
+There is an absolute $d_0>0$ such that for each $R\ge1$ the
+following estimate holds.
 Hold all but $2\ell$ rows fixed, and write $F_j$ for the permanent with
 $j$ copies of $X$ and $2\ell-j$ copies of $Y$, all entries nonnegative.
 Let $F_\ell>0$, $a=F_{\ell+1}/F_\ell$, $b=F_{\ell-1}/F_\ell$.
 If
 \[
- 0<d\le 1/100,\quad |a-1|,|b-1|\le d,\quad
- d^2\le R(1-ab),\qquad \ell d^2\ge M,
+ 0<d\le d_0,\quad |a-1|,|b-1|\le d,\quad
+ d^2\le R(1-ab),\qquad \ell d^2\ge 1,
 \]
-then replacing these rows by $(X+Y)/2$ gives permanent below $F_\ell/4$.
+then the permanent $\overline F$ after replacing these rows by
+$(X+Y)/2$ satisfies
+\[
+ \frac{\overline F}{F_\ell}\ll_R(\ell d^2)^{-1/2}.
+\]
+In particular $\overline F<F_\ell/4$ once $\ell d^2\ge M(R)$
+for a sufficiently large $M(R)$.
 \end{proposition}
 \begin{proof}
 Put $m=2\ell$, $C_j=\binom{m}{j}F_j$ and $Q(z)=\sum_j C_jz^j$.
-The new permanent is $2^{-m}Q(1)$. Applying the directional derivatives
-for the fixed rows to $\prod_i z_i$ and substituting $zX+Y$ gives
-$Q/m!$. For every real stable homogeneous polynomial $H$ of positive
-degree with nonnegative coefficients and every strictly positive
-direction $v$, the polynomial $t\mapsto H(z+tv)$ has full degree
-because $H(v)>0$. If every coordinate of $z$ has positive imaginary
-part, all its roots lie strictly below the real axis. Its logarithmic
-derivative at zero therefore has strictly negative imaginary part, so
-$D_v H(z)\ne0$. By Hurwitz's theorem the limit as $v+\varepsilon
-\mathbf1\to v$ gives stability or the zero polynomial for nonnegative
-directions. Substitution of $zX+Y$ preserves nonvanishing in the upper
-half-plane for strictly positive $X$. Hurwitz's theorem again allows
-zero coordinates by replacing $X$ by $X+\varepsilon\mathbf1$.
-The positive coefficient $C_\ell$ excludes the zero polynomial.
-Conjugation forces real roots, and coefficient positivity excludes
-positive real roots.
+Multilinearity gives $\overline F=2^{-m}Q(1)$. By the diagonal
+identity and stability argument of Section~2, $Q$ has only real
+nonpositive roots. Indeed, substitute $zX+Y$ into the polynomial
+obtained by differentiating $\prod_i z_i$ in the directions of the
+fixed rows. The result is $Q(z)/m!$. For strictly positive $X$,
+$\operatorname{Im}z>0$ puts all coordinates in the upper half-plane.
+Approximation by $X+\varepsilon\mathbf1$ and Hurwitz's theorem cover
+zero coordinates since $C_\ell>0$. The coefficients are real and
+nonnegative.
+
+We choose the tilt to equalize two adjacent masses.
 Let $x=C_{\ell+1}/C_\ell=\ell a/(\ell+1)$ and $Z=Q(1/x)$.
 Each root $r$ contributes $1-p+pz$ to $Q(z/x)/Z$, with
 $p=(1-rx)^{-1}$. Thus $f_j=C_j x^{-j}/Z=\Pr(S=j)$ for a sum $S$
@@ -63,15 +65,16 @@ Conditional probabilities sum to the conditioning total. Summation yields
 \]
 Chebyshev's inequality puts at least $3/4$ of the mass within
 $2\sqrt{V+1}$ of $\mu$, an interval containing at most $5\sqrt{V+1}$
-integers. Thus $f_\ell\ge 3/(20\sqrt{V+1})$.
+integers. Thus $f_\ell^{-1}\ll\sqrt{V+1}\ll_R d^{-1}$.
 
-For $M\ge1$, $|x-1|\le2d$ and $x\in[1/2,2]$. Taylor's formula applied
+Since $\ell^{-1}\le d^2$, we have $|x-1|\le d+\ell^{-1}\le2d$.
+Choose $d_0$ small enough that $1/2\le x\le2$. Taylor's formula applied
 to $\log(1-p+pe^t)$ gives a second derivative
 $p(1-p)e^t/(1-p+pe^t)^2\le 2p(1-p)$ between $0$ and $t=\log x$.
 Thus
 \[
  \log\mathbb E[x^{S-\ell}]
- \le (\mu-\ell)\log x+V(\log x)^2\le 1+32R .
+ \le (\mu-\ell)\log x+V(\log x)^2\ll d+Vd^2\ll_R 1 .
 \]
 For $b_j=4^{-j}\binom{2j}{j}$ we have $b_0=1$ and
 $b_{j+1}/b_j=(2j+1)/(2j+2)\le\sqrt{(j+1)/(j+2)}$, by squaring.
@@ -81,7 +84,7 @@ Undoing the tilt gives
  \frac{Q(1)}{4^\ell F_\ell}
  =\frac{\binom{2\ell}{\ell}}{4^\ell}
   \frac{\mathbb E[x^{S-\ell}]}{f_\ell}
- \le \frac{20e^{1+32R}}{3}\sqrt{\frac{2R+1}{M}}.
+ \ll_R \frac{1}{d\sqrt\ell}.
 \]
-Choose $M$ so the right side is strictly below $1/4$.
+
 \end{proof}

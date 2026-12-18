@@ -3,73 +3,59 @@
 Write $T_{ii}=1$. For a row set $I$ of size $m$, let $A[I]$ be
 obtained by replacing each row in $I$ by the \emph{sum} of those rows.
 The corresponding matrix of averages has permanent $\per A[I]/m^m$.
-We keep the widths in units of the unnormalized permanent. This
-convention makes the integer rounding in the proof explicit.
 
 \begin{lemma}[Joint resampling descent]\label{lem:joint-resampling}
-Fix $W\ge 10^{500}$ and an integer $R\ge1$. There are integers
-$M\ge10^6$ and $D\ge1000$ depending only on $R$ such that the following
-holds. Let $A$ be a $q$-local minimum, $8\le k\le n$, $3q\le k$.
-Let $U,V$ be disjoint sets of $\ell>0$ rows each, $I=U\cup V$,
-$2q\ell\le k$ and $D\ell\le k$. Suppose that positive integers $h,r$
-satisfy
+There is an absolute $r_0>0$ with the following property.
+Fix $R\ge1$, then take $M$ sufficiently large depending on $R$.
+Let $A$ be a $q$-local minimum and let $U,V$ be disjoint groups of
+$\ell$ rows each with $2q\ell\le k$. Suppose $h,r>0$ satisfy
 \[
- Dh\le r,\qquad Wr\le P,\qquad
- MP^2\le\ell r^2\le400000MP^2.
+ r\le r_0,\qquad M\le\ell r^2\le2M,
+ \qquad \max(\ell/k,h/r)\le\epsilon(R,M),
 \]
-For all ordered pairs $i,j\in I$ suppose
-\[
- P|T_{ij}-1|\le
- \begin{cases} h,&i,j\text{ in the same group},\\
- r,&i,j\text{ in different groups}.\end{cases}
-\]
-For one $a\in U$, $b\in V$ suppose $r^2\le RP^2 f_{ab}$.
-Uniform redistribution of the column labels in $I$ into rows of
-size $k$ gives a matrix $A'$ with $\mathbb E\,\per A'<P$.
+where $\epsilon(R,M)>0$ is sufficiently small.
+For every ordered pair of selected rows assume $|T_{ij}-1|\le h$
+within either group and $|T_{ij}-1|\le r$ across the groups.
+Assume also that $f_{ab}\ge r^2/R$ for one $a\in U,b\in V$.
+Then uniform redistribution of the column labels on $I=U\cup V$
+into rows of size $k$ gives $\mathbb E\,\per A'<P$.
 \end{lemma}
 
 \begin{proof}
-We use Proposition~\ref{two-point}, proved in the next section, with parameter $8R$, and take its
-constant $M$, increased to an integer at least $10^6$. Put
+All implicit constants below are absolute. We use $o(1)$ for a
+quantity tending uniformly to zero as $\epsilon(R,M)\to0$ with
+$R,M$ fixed. We may assume $\ell\ge3$, hence $3q\le k$.
+Enlarge the within-group width to $e=\max(h,k^{-1/2})$. Then
 \[
- \tau=10^{85}R,\quad K=10^{330},\quad L=12\tau K,\quad
- D=1000+L+4L^2+400000ML.
+ (e/r)^2\le (h/r)^2+\frac{\ell/k}{M}=o(1),\qquad
+ \ell e^2\le 2M(e/r)^2=o(1).
 \]
-Every first minor is a positive integer, so row expansion gives $P\ge k$. Set
-$e=\max\{h,\lceil P/\sqrt{k}\rceil\}$. Then
-\begin{equation}\label{eq:joint-floor}
- P^2\le ke^2,\qquad Le\le r,\qquad L\ell e^2\le P^2.
-\end{equation}
-Indeed the rounded term is at most $2P/\sqrt k$, and
-$4L^2\ell\le k$ and $P^2\le\ell r^2$. For the term $h$ use
-$L\ell h^2\le400000MLP^2/D^2$. Also $\ell\ge3$ by the lower
-bound on $\ell r^2$.
+In particular $e\le r$.
 
 \paragraph{Path coordinates.}
 For $S=U,V$ write $\bar A_S=\ell^{-1}\sum_{i\in S} A_i$ and
 $\delta_i=\bar A_S-A_i$ for $i\in S$. Define $C(t)$ by replacing
 $A_i$ with $A_i+t\delta_i$ on $I$, $0\le t\le1$.
 For distinct indices in a set $J$ let $F_J(t)$ be the multilinear
-permanent with the rows of $J$ left free and all other rows from
+permanent divided by the fixed $P$, with the rows of $J$ left free and all other rows from
 $C(t)$. Its arguments may be inserted in any order. Thus
-$F_\varnothing(0)=P$, $F_{\{i\}}(0)[x]=P G_i^\top x$ and
-$F_{\{i,j\}}(0)[x,y]=P x^\top H^{ij}y$.
+$F_\varnothing(0)=1$, $F_{\{i\}}(0)[x]=G_i^\top x$ and
+$F_{\{i,j\}}(0)[x,y]=x^\top H^{ij}y$.
 Use only the fixed differences $d_{uv}=A_u-A_v$, $u,v\in I$,
 with width $w_{uv}=e$ within a group and $w_{uv}=r$ across groups.
 For each of the following coordinates $Z$ use the indicated scale $S_Z$:
 \[
 \begin{array}{c|c}
  Z(t)&S_Z\\ \hline
- F_\varnothing(t)&P\\
+ F_\varnothing(t)&1\\
  F_{\{i\}}(t)[d_{uv}]& w_{uv}\\
- P F_{\{i,j\}}(t)[d_{uv},d_{uv}]& w_{uv}^2
+ F_{\{i,j\}}(t)[d_{uv},d_{uv}]& w_{uv}^2
 \end{array}
 \qquad(i,j,u,v\in I,\ i\ne j).
 \]
-The factor $P$ in the last row stays fixed. We claim
+We will show simultaneously that
 \begin{equation}\label{eq:joint-drift}
- |Z(t)-Z(0)|\le S_Z/\tau
- \quad\text{simultaneously for all these coordinates.}
+ |Z(t)-Z(0)|=O(\ell e^2+e)S_Z=o(1)S_Z .
 \end{equation}
 
 \paragraph{Changing the two free positions at time zero.}
@@ -107,194 +93,145 @@ $-J[d,d]\le-J[z,z]\le-3gH[z,z]/A_*$, also when $J[z,z]=0$.
 Completing the square in $H[d-\lambda y,d-\lambda y]$ proves
 \eqref{eq:path-change}.
 
-Put $\rho=r/P\le10^{-500}$. Fix $d=d_{uv}$ with $u\ne v$ and put
-$\eta=w_{uv}/P$, so $1/k\le\eta^2\le\rho^2$.
+Fix $d=d_{uv}$ with $u\ne v$ and put
+$\eta=w_{uv}$, so $1/k\le\eta^2\le r^2$.
 For any selected pair $i,j$ put $H=H^{ij}$ and let $w$ be
 either $A_i$ or $A_j$. For any selected row $y=A_t$,
 \begin{equation}\label{eq:path-ref}
- \tfrac12\le H[y,y]\le2,\quad |H[w,y]-1|\le\rho,\quad
- 0\le H[w,y]^2-H[w,w]H[y,y]\le 1000\rho^2.
+ \tfrac12\le H[y,y]\le2,\quad |H[w,y]-1|\le r,\quad
+ 0\le H[w,y]^2-H[w,w]H[y,y]=O(r^2).
 \end{equation}
 For $w=A_i$ and $t\notin\{i,j\}$, the entries
 $H[w,w],H[w,y],H[y,y]$ are $T_{ij},T_{tj},V_t$ for the triple
-$\{i,j,t\}$. Three-row cancellation gives
-$0\le T_{tj}^2/T_{ij}-V_t\le45\rho^2/(1-\rho)+54/k\le100\rho^2$,
+$\{i,j,t\}$. Lemma~\ref{lem:geometry-three} gives
+$0\le T_{tj}^2/T_{ij}-V_t=O(r^2+1/k)$,
 which proves the bounds. For the two remaining choices of $t$,
 the determinant deficit is zero or $f_{ij}$, and
-$f_{ij}\le2/k+\rho^2$ by the averaged swap inequality.
+$f_{ij}\le2/k+r^2$ by the averaged swap inequality.
 
 Suppose $|H[w,d]|\le B\eta$ and $-H[d,d]\le C_0\eta^2$,
-where $1\le B,C_0\le10^{12}$. The positive semidefinite form
+where $1\le B,C_0$. The positive semidefinite form
 \[
  (p,q)\longmapsto H[w,p]H[w,q]-H[w,w]H[p,q]
 \]
 and Cauchy--Schwarz, with \eqref{eq:path-ref}, give
 \[
  |H[y,d]|
- \le 2\big(2B+\sqrt{1000}\,\rho\sqrt{B^2+2C_0}\big)\eta
- \le (5B+1)\eta .
+ \le 2\big(2B+O(r)\sqrt{B^2+2C_0}\big)\eta
+ \le B^\prime\eta .
 \]
 To exchange a free position $i$ for $t\notin\{i,j\}$ take
-$Q=F_{\{i,j,t\}}(0)/P$, $x=A_i$, $y=A_t$ in
+$Q=F_{\{i,j,t\}}(0)$, $x=A_i$, $y=A_t$ in
 \eqref{eq:path-change}. Then $J=H^{tj}$, $g=H[x,y]\le2$,
 $A_*\ge1/2$, and $J[y,d]=H[x,d]$. Thus in the new pair with
 reference row $y$ we can use
 \[
- B'=5B+1,\qquad C_0'=12(C_0+2(B')^2).
+ B'=O(B+\sqrt{C_0}),\qquad C_0'=12(C_0+2(B')^2).
 \]
 The same reasoning exchanges either free position, regardless
 of the reference row. Start at $\{u,v\}$ with $(B,C_0)=(1,2)$,
 since $H^{uv}[d,d]=T_{uv}+T_{vu}-2\ge-2/k$.
-At most two exchanges suffice to reach any pair, and the successive
-bounds are $(6,888)$ and $(31,33720)$. Testing either deleted row
-once more gives $|G_i^\top d|\le156\eta$ by contraction.
-Also $H[d,d]\le H[w,d]^2/H[w,w]\le2B^2\eta^2$.
-Hence $|Z(0)|\le10^5 S_Z$ for every coordinate, including trivially
-the case $u=v$.
+At most two exchanges suffice to reach any pair, so the resulting constants are absolute. Testing either deleted row
+again gives $|G_i^\top d|=O(\eta)$ by contraction. Also
+$H[d,d]\le H[w,d]^2/H[w,w]\le2B^2\eta^2$.
+Hence $|Z(0)|=O(S_Z)$ for every coordinate.
 
 \paragraph{Higher derivatives on the path.}
-Assume \eqref{eq:joint-drift} at the time under consideration.
-Write $p_*=F_\varnothing(t)$, so $P/2\le p_*\le2P$, and normalize
-all forms by putting $J_S=F_S(t)/p_*$. Let $\mathcal D$ be the
-convex hull of all $d_{uv}/(w_{uv}/P)$ for $u,v\in I$. This set is
-symmetric. Differences of any two selected current rows belong to
-$\rho\mathcal D$, by taking the product of their convex weights on
-the original rows and using $w_{uv}\le r$.
+Work at any time when all $|Z(t)-Z(0)|\le S_Z/2$.
+Put $p_*=F_\varnothing(t)\in[1/2,3/2]$ and $J_S=F_S(t)/p_*$.
+Let $\mathcal D$ be the symmetric convex hull of the vectors
+$d_{uv}/w_{uv}$. Differences of selected current rows lie in
+$r\mathcal D$ by taking products of the convex weights expressing
+them in terms of the original rows.
 
-For two free positions $i,j$ put $H=J_{\{i,j\}}$ and $w=C_i(t)$.
-The coordinate bounds give $|J_{\{j\}}[z]|\le10^6$ on $\mathcal D$
-and $|H[z,z]|\le10^6$ on its generators. Here we used
-$|Z(t)|\le(10^5+1)S_Z$ and $P/p_*\le2$.
-Since $H[w,z]=J_{\{j\}}[z]$ and $H[w,C_j(t)]=1$,
-$|H[w,w]-1|\le10^6\rho$. On generators the positive semidefinite
-form $H[w,\cdot]H[w,\cdot]-H[w,w]H$ therefore has diagonal at most
-$10^{12}+2\cdot10^6$. Cauchy--Schwarz and bilinearity give
-\[
- |H[z,z']|\le10^{14}\quad(z,z'\in\mathcal D).
-\]
-Writing any selected current row $x$ as $w+\rho z_0$ with
-$z_0\in\mathcal D$ gives
-\[
- |H[x,z]|\le 10^6+10^{14}\rho\le10^7,\qquad
- |H[x,x]-1|\le3\cdot10^6\rho+10^{14}\rho^2\le1/10 .
-\]
+For $H=J_{\{i,j\}}$ put $w=C_i(t)$. The coordinate bounds give
+$H[w,z]=J_{\{j\}}[z]=O(1)$ on $\mathcal D$ and $H[z,z]=O(1)$
+on its generators. Since $H[w,C_j(t)]=1$, $H[w,w]=1+O(r)$.
+On generators the positive semidefinite form
+$H[w,\cdot]H[w,\cdot]-H[w,w]H$ has bounded diagonal.
+Cauchy--Schwarz followed by convexity in each slot therefore gives
+$H[z,z']=O(1)$ throughout $\mathcal D^2$. Writing any current
+selected row $x$ as $w+r z_0$ with $z_0\in\mathcal D$ gives
+$H[x,z]=O(1)$ and $H[x,x]=1+O(r)$.
 
-For three free positions take $y$ to be the current row of one
-of them. The normalized cubic $J$ satisfies $J[y,\cdot,\cdot]=H$
-for the remaining pair. The directional proposition of the preceding
-section applies with all scales equal to one and constant $10^{15}$,
-since $9/10\le J[y^3]\le11/10$. Thus on $\mathcal D^3$,
-$|J|\le 2\cdot10^{12}(10^{15})^3\le10^{58}$.
-
-For four free positions let $Q$ be their normalized form and take
-two of their current rows $x,y$. Write $J=Q[y,\cdot,\cdot,\cdot]$,
-$H=J[x,\cdot,\cdot]$ and $\Delta=y-x\in\rho\mathcal D$.
-To obtain the repeated reference row required by the same proposition,
-expand in $\Delta$. For $z,z'\in\mathcal D$ this gives
+For three free positions let $y$ be the current row of one of
+them. The normalized cubic $J$ contracts to the preceding quadratic
+form $J[y,\cdot,\cdot]=H$. Thus $J[y^3]=1+O(r)$, and
+Proposition~\ref{prop:geometry-direction} with unit scales
+gives $J=O(1)$ throughout $\mathcal D^3$.
+For four free positions let $Q$ denote the normalized form and
+take two of their current rows $x,y$. Put
+$J=Q[y,\cdot,\cdot,\cdot]$, $H=J[x,\cdot,\cdot]$,
+$\Delta=y-x\in r\mathcal D$. Expanding in $\Delta$ gives
 \[
 \begin{aligned}
- |Q[y^2,z,z']|&\le10^{14}+10^{58}\rho,\\
- |Q[y^3,z]|&\le10^7+2\cdot10^{14}\rho+10^{58}\rho^2,\\
- |Q[y^4]-1|&\le1/10+3\cdot10^7\rho
-            +3\cdot10^{14}\rho^2+10^{58}\rho^3 .
+ Q[y^2,z,z']&=H[z,z']+J[\Delta,z,z']=O(1),\\
+ Q[y^3,z]&=H[x,z]+2H[\Delta,z]+J[\Delta,\Delta,z]=O(1),\\
+ Q[y^4]&=H[x,x]+3H[x,\Delta]+3H[\Delta,\Delta]+J[\Delta^3]
+          =1+O(r).
 \end{aligned}
 \]
-In particular $1/2\le Q[y^4]\le2$. With constant $10^{16}$ the
-proposition gives $|Q|\le2\cdot10^{20}(10^{16})^4$ on $\mathcal D^4$.
-Undoing the normalizations proves, for $S\subseteq I$ of size
-$s=2,3,4$ and fixed differences $d_\nu$ of widths $w_\nu$,
+The same proposition now gives $Q=O(1)$ on $\mathcal D^4$.
+All reference values $1+O(r)$ above exceed $1/2$ on reducing
+the absolute $r_0$ successively in this finite argument.
+Undoing the normalizations, for $S\subseteq I$ of size $s=2,3,4$
+and fixed differences $d_\nu$ of widths $w_\nu$, we have
 \begin{equation}\label{eq:joint-mixed}
- |F_S(t)[d_1,\ldots,d_s]|
- \le 10^{c_s}p_*\prod_{\nu=1}^s(w_\nu/P),
- \qquad (c_2,c_3,c_4)=(14,58,85).
+ |F_S(t)[d_1,\ldots,d_s]|=O\left(\prod_{\nu=1}^s w_\nu\right).
 \end{equation}
 
 \paragraph{Cancellation in each group.}
-Write a coordinate as $Z=zF_J(t)[\mathbf d]$, where
-$z=1,1,P$ according to the three rows of the table. Its derivative
+For a coordinate $Z=F_J(t)[\mathbf d]$ the derivative
 from group $S$ is the sum over $i\in S\setminus J$ of
-$z F_{J\cup\{i\}}(t)[\mathbf d,\delta_i]$.
+$F_{J\cup\{i\}}(t)[\mathbf d,\delta_i]$.
 Choose $j\in S\setminus J$, possible since $|J|\le2$.
-Subtract the expression with the same free row $j$ from each
-summand. The sum of these reference terms over \emph{all} of $S$
-is zero since $\sum_{i\in S}\delta_i=0$. Thus the remaining
-reference terms have a minus sign and indices $i\in S\cap J$.
-For $i\ne j$ the difference of the two forms before multiplication
-by $z$ is exactly
+Subtract the corresponding term with free row $j$ but the same
+argument $\delta_i$ from each summand. The reference terms over
+all $S$ sum to zero since $\sum_{i\in S}\delta_i=0$. Thus only
+the negatives of those indexed by $S\cap J$ must be added back.
+For $i\ne j$ the difference is exactly
 \[
  F_{J\cup\{i,j\}}(t)
  [C_j(t)-C_i(t),\mathbf d,\delta_i].
 \]
 Here $C_j(t)-C_i(t)=(1-t)d_{ji}$ and
 $\delta_i=\ell^{-1}\sum_{v\in S}d_{vi}$. The two extra arguments
-therefore each cost $e/P$ in \eqref{eq:joint-mixed}. A missing
-reference term costs only one such factor. There are at most two
-missing indices per group, and none for the mass coordinate.
-Consequently
-\[
- |Z'(t)|\le 2K S_Z\{\ell(e/P)^2+2e/P\}
- \le 6K S_Z/L=S_Z/(2\tau).
-\]
-The factor $K$ absorbs $p_*/P\le2$ and all three constants in
-\eqref{eq:joint-mixed}. No minimality is assumed along the path.
-All coordinates are polynomials. If any reached its allowed
-deviation, there would be a first such time since the family is finite.
-Integrating the derivative bound up to this time gives at most half
-the allowed deviation, a contradiction. This proves \eqref{eq:joint-drift}.
+each cost $e$ in \eqref{eq:joint-mixed}. Each missing reference
+term costs one such factor, and there are at most two per group.
+Consequently $|Z'(t)|=O(\ell e^2+e)S_Z$. No minimality is used
+along the path. If any coordinate first reached deviation $S_Z/2$,
+integration up to that time would give $o(1)S_Z$, a contradiction.
+Integrating over the entire interval proves \eqref{eq:joint-drift}.
 
 \paragraph{Preserving the curvature.}
-Set $C=C(1)$, $p_*=\per C$, $d=A_a-A_b$ and $d'=C_a-C_b$.
-Write
+Set $C=C(1)$, $p_*=\per C/P=1+o(1)$, $d=A_a-A_b$ and
+$d'=C_a-C_b$. Write
 \[
- x_0=P(T_{ab}-1),\quad y_0=P(T_{ba}-1),\qquad
+ x_0=T_{ab}-1,\quad y_0=T_{ba}-1,\qquad
  x=F_{\{b\}}(1)[d'],\quad y=-F_{\{a\}}(1)[d'].
 \]
-Here $x_0=F_{\{b\}}(0)[d]$ and $y_0=-F_{\{a\}}(0)[d]$.
-Since $d'-d=\delta_a-\delta_b$, the gradient bound gives
+At zero the corresponding linear evaluations on $d,-d$ give
+$x_0,y_0$. Since $d'-d=\delta_a-\delta_b\in2e\mathcal D$,
+the linear bounds and \eqref{eq:joint-drift} give
+$|x-x_0|+|y-y_0|\le o(r)+O(e)=o(r)$.
+Crucially $x+y=F_{\{a,b\}}(1)[d',d']$ and likewise at zero.
+Using \eqref{eq:joint-drift} on $d$ and then expanding in $d'-d$
+with \eqref{eq:joint-mixed} gives
 \[
- \max\{|x-x_0|,|y-y_0|\}
- \le r/\tau+2(10^5+1)e\le10^{40}r/\tau .
+ x+y=x_0+y_0+o(r^2)+O(er+e^2)=x_0+y_0+o(r^2).
 \]
-In the last inequality we used $Le\le r$ and $L\ge\tau$.
-The essential additional estimate is
+The swap and curvature bounds give $-2/k\le x_0+y_0\le r^2$.
+The permanent ratios for replacing one row of $V$ by the mean
+of $U$ and conversely are $1+x/p_*$ and $1+y/p_*$. Thus
 \[
- P|(x+y)-(x_0+y_0)|\le10^{80}r^2/\tau.
+ 1-(1+x/p_*)(1+y/p_*)=f_{ab}+o(r^2)\ge r^2/(2R).
 \]
-Indeed $x+y=F_{\{a,b\}}(1)[d',d']$ and the analogous identity
-holds at zero. Use \eqref{eq:joint-drift} with $d$ fixed,
-then expand the change of arguments by bilinearity. The two
-linear terms each involve two group averages of row differences
-and the quadratic term involves four pairs of such averages.
-Thus \eqref{eq:joint-mixed} bounds the left side by
-\[
- r^2/\tau+10^{14}(p_*/P)(4er+4e^2)
- \le 10^{80}r^2/\tau .
-\]
-
-Put $g=P^2 f_{ab}=-P(x_0+y_0)-x_0y_0$.
-Since $|x_0|,|y_0|\le r$, we have $P|x_0+y_0|\le g+r^2$.
-Using $|p_*-P|\le P/\tau$, $p_*\le2P$ and the preceding estimates,
-\[
- \big|{-p_*(x+y)-xy}-g\big|
- \le (g+r^2+2\cdot10^{80}r^2+3\cdot10^{40}r^2)/\tau
- \le g/2.
-\]
-Here $r^2\le Rg$ and $\tau=10^{85}R$. In particular
-$|x|,|y|\le2r$.
-
-The rows of $C$ on $U,V$ are respectively $\bar A_U,\bar A_V$.
-Replacing a row of $V$ by $\bar A_U$ changes the permanent by $x$,
-and replacing a row of $U$ by $\bar A_V$ changes it by $y$.
-Thus the adjacent ratios in Proposition~\ref{two-point} are
-$1+x/p_*$ and $1+y/p_*$. With $\delta=2r/p_*$ we have
-\[
- \delta\le1/100,\qquad \ell\delta^2\ge M,\qquad
- \delta^2\le8R\big[1-(1+x/p_*)(1+y/p_*)\big].
-\]
-Indeed $P/2\le p_*\le2P$ and $-p_*(x+y)-xy\ge g/2$.
-Both deviations are bounded by $\delta$, so that proposition
-gives $\per A[I]/m^m<p_*/4\le P/2$, where $m=2\ell$.
-Averaging both groups together preserves the original pooled sum.
+Both deviations are at most $2r$. Apply Proposition~\ref{two-point}
+with parameter $8R$ and width $2r$, decreasing $r_0$ absolutely
+and choosing $M$ sufficiently large for its threshold since
+$\ell(2r)^2\ge4M$. Averaging both groups together preserves
+the pooled sum. Thus for $m=2\ell$ we obtain
+$\per A[I]/m^m<\per C/4<P/2$.
 
 \paragraph{Exact sampling cost.}
 Distinguish the $mk$ individual labels, uniformly permute them

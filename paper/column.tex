@@ -37,7 +37,13 @@ $(1+\chi)^{-1}$ and $(1-\chi)^{-1}$. For every $y\in\mathbb R^n$,
  |R_i(y)|&\le E_i\sqrt{L_i(N[y]-(Ny)_i^2)}.
  \label{eq:column-error}
 \end{align}
-One may take the nonnegative $E_i$ from \eqref{eq:column-variance} below. When $\chi\le1/100$ one may also take $E_i=60\chi^2$, so $\chi\le8b\le1/100$ permits $E_i=7500b^2$.
+One may take the nonnegative $E_i$ in \eqref{eq:column-variance} below.
+For sufficiently small $\chi$ one may take $E_i=O(\chi^2)$, uniformly
+in the matrix, the indices and the test vector. In particular,
+\[
+ Q_i=1+O(\chi),\qquad
+ |R_i(y)|=O\bigl(\chi^2\sqrt{L_iN[y]}\bigr).
+\]
 \end{lemma}
 
 \begin{proof}
@@ -118,18 +124,15 @@ The first inequality uses the weighted variance identity, and the second uses
 $N[u_t]=X_t/(1-b_t)^2$. Thus
 $|z^\top\bar M\bar x|\le E_i\sqrt{\bar M[z]}$ by Cauchy--Schwarz.
 
-\medskip\noindent\emph{The improved bound for $\chi\le1/100$.}
-For $z=x_v-x_t$ we have
-\[
- -K[z]\le\frac1{d_s}
- \left(\frac{d_v}{g_v}\sqrt{X_v}+\frac{d_t}{g_t}\sqrt{X_t}\right)^2 .
-\]
-This follows by discarding the negative square in $-K[z]$ and applying
-the triangle inequality for $\sqrt{N[\cdot]}$. Consequently
+\medskip\noindent\emph{A bound for a pair of neighbours.}
+Suppose from now until the end of the averaging argument that $\chi$
+is sufficiently small. Taking $x=x_v$ in
+\eqref{eq:column-transfer-normalized} and using
+$\sqrt{N[u_v-u_t]}\le 2\chi/(1-\chi)$ gives
 \begin{equation}\label{eq:column-cross}
- M_t[x_v]=M_t[x_v-x_t]\le
- \frac{3\chi^2}{1-\chi^2}
- \left(1+\frac{1+\chi}{1-\chi}\right)^2\le13\chi^2 .
+ M_t[x_v-x_t]=M_t[x_v]\le
+ \frac{3(1+\chi)}{1-\chi}\left(\frac{2\chi}{1-\chi}\right)^2
+ =O(\chi^2).
 \end{equation}
 
 \medskip\noindent\emph{Cancellation between two rows.}
@@ -141,7 +144,8 @@ Hence, for $h^\top z=0$,
 \[
  z^\top(M_tx_v+M_vx_t)=-L(d,d,z).
 \]
-For any $w\perp h$ set $J=M_t[w]$ and $\varepsilon=M_t[x_v]$.
+For any $w\perp h$ set $J=M_t[w]$ and $\varepsilon=M_t[x_v]=O(\chi^2)$. Thus $1-\varepsilon$ is bounded
+away from zero.
 The polynomial $L(w+\lambda x_v,w+\lambda x_v,w+\lambda x_v)$
 has only real roots by the same stability argument, now with the
 additional derivative $D_{e_i}$. Its coefficients in descending order are
@@ -149,21 +153,20 @@ $1-\varepsilon,-3M_t(x_v,w),-3J,L(w,w,w)$.
 The sum of the squared roots is at most
 \[
  \left(\frac{9\varepsilon}{(1-\varepsilon)^2}
-                  +\frac6{1-\varepsilon}\right)J\le 7J
+                  +\frac6{1-\varepsilon}\right)J=O(J)
 \]
 by \eqref{eq:column-cross} and Cauchy--Schwarz. Bounding the product
 of their absolute values by the arithmetic--geometric mean inequality
-gives $|L(w,w,w)|\le4J^{3/2}$.
+gives $|L(w,w,w)|=O(J^{3/2})$.
 For $D',Z'$ of $M_t$-seminorm at most one in $h^\perp$, use
 \[
  6L(D',D',Z')=L[(Z'+D')^3]+L[(Z'-D')^3]-2L[(Z')^3],
  \quad L[w^3]:=L(w,w,w).
 \]
-The parallelogram law gives $M_t[Z'+D']+M_t[Z'-D']\le4$, so the sum
-of the two cubed seminorms is at most $8$. Thus the right side has
-absolute value at most $4(8+2)=40$. Scaling $d,z$ separately gives
+The triangle inequality gives $M_t[Z'\pm D']\le4$, so the right
+side is $O(1)$. Scaling $d,z$ separately gives
 \[
- |L(d,d,z)|\le(20/3)M_t[d]\sqrt{M_t[z]}.
+ |L(d,d,z)|=O\bigl(M_t[d]\sqrt{M_t[z]}\bigr).
 \]
 For a vanishing seminorm, divide by the seminorm plus a positive
 quantity and then let that quantity tend to zero.
@@ -174,9 +177,11 @@ The diagonal terms vanish since $M_tx_t=0$; the left side sums to
 $2z^\top\bar M\bar x$. By \eqref{eq:column-cross} and Cauchy--Schwarz,
 \[
  |z^\top\bar M\bar x|
- \le \tfrac12(20/3)13\chi^2\sum_t w_t\sqrt{M_t[z]}
- \le 60\chi^2\sqrt{\bar M[z]} .
+ \ll \chi^2\sum_t w_t\sqrt{M_t[z]}
+ \le \chi^2\sqrt{\bar M[z]} .
 \]
+
+\medskip\noindent\emph{The coordinate equation.}
 We now use either estimate for $|z^\top\bar M\bar x|$ on $h^\perp$.
 For $n_i=(Ny)_i$ put $z=D^{-1}(y-(\mathbf1^\top y-n_i)\alpha)$.
 Then $h^\top z=0$ because $\mathbf1^\top Dz=n_i$ and $NDz=Ny$.
@@ -229,22 +234,23 @@ $\sqrt{N[q_i^*]}\le Q_i\chi$.
 
 \paragraph{Use in a local band.}
 Suppose for every $t\in I_i$ all six directed overlaps between distinct
-members of $\{u,s,t\}$ differ from one by at most $b<1$. In the
+members of $\{u,s,t\}$ differ from one by at most $b\le 1/2$. In the
 three-row cancellation lemma take $(v,w,z)=(t,s,u)$. Its directed
 upper bound is $d_t^2/d_s$, and the value for three copies of $A_t$
 is $K[A_t]$. Consequently
 \begin{equation}\label{eq:column-local}
  0\le X_t=1-\frac{d_s K[A_t]}{d_t^2}
- \le \frac{1+b}{(1-b)^2}
- \left(\frac{45b^2}{1-b}+\frac{54}{k}\right).
+ \ll b^2+k^{-1}.
 \end{equation}
-For $k^{-1/2}\le b\le1/2000$ this is at most $400b^2$, so
-$\chi=20b$ suffices. For $50/\sqrt{k}\le b\le0.066$ the coefficient
-of $b^2$ is at most
-$(1.066/0.934^2)(45/0.934+54/2500)<60$, allowing $\chi=8b$.
-In both cases
+Thus for $b+k^{-1/2}$ sufficiently small we can take
+$\chi=O(b+k^{-1/2})$. The column sum gives
 \[
- L_i\le\frac{p_{ui}}{(1-b)(1-\chi)}
+ L_i\le\frac{p_{ui}}{(1-b)(1-\chi)}.
 \]
-by $\sum_t A_{ti}\le k$. No lower bound on $L_i$ beyond positivity
+In particular, for $p_{ui}=O(1)$,
+\[
+ |R_i(y)|\ll(b^2+k^{-1})\sqrt{N[y]},\qquad
+ |Q_i\omega_i-W_{ui}+W_{si}|\ll(b+k^{-1/2})\sqrt{f_{us}} .
+\]
+No lower bound on $L_i$ beyond positivity
 is needed.
