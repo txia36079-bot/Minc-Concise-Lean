@@ -10,13 +10,15 @@ Hall's theorem gives a positive transversal, so $P=\per A>0$.
 Write $A(u\mid i)$ for deletion of row $u$ and column $i$, and similarly
 for several deletions. Define
 \[
- G_{ui}=\frac{\per A(u\mid i)}P,\qquad p_{ui}=kG_{ui}.\]\[
- H^{us}_{ij}=\frac{\per A(u,s\mid i,j)}P\quad(u\ne s,\ i\ne j),
+ G_{ui}=\frac{\per A(u\mid i)}P,\qquad p_{ui}=kG_{ui}.\]
+For distinct rows $u,s$ put
+\[
+ H^{us}_{ij}=\frac{\per A(u,s\mid i,j)}P\quad(i\ne j),
  \qquad H^{us}_{ii}=0.
 \]
 Let $G_u=(G_{ui})_i$, $T_{us}=A_u^\top G_s$ and $f_{us}=1-T_{us}T_{su}$.
-In the Lean files, $\texttt{overlapNum}\ A\ u\ s$ equals $PT_{su}$,
-with the replaced row listed first. Laplace expansion shows that
+Replacing row $s$ by $A_u$ multiplies the permanent by $T_{us}$.
+Laplace expansion shows that
 $(A_{ui}G_{ui})_{ui}$ is doubly stochastic and $T_{uu}=1$. In particular,
 writing $H[x,y]=x^\top H y$, we have
 \[
@@ -24,7 +26,7 @@ writing $H[x,y]=x^\top H y$, we have
  H^{us}[A_u,A_s]=1,\quad H^{us}[A_u,A_u]=T_{us}.
 \]
 
-\begin{lemma}[Signature and curvature]
+\begin{lemma}[Signature and curvature]\label{lem:geometry-signature}
 For $u\ne s$, the form $H^{us}$ has at most one positive eigenvalue.
 In particular $f_{us}\ge0$.
 \end{lemma}
@@ -48,11 +50,24 @@ $g(t)=F(z+tv)$ for the preceding nonzero homogeneous polynomial $F$
 has its full degree since $F(v)>0$. Every root has strictly negative
 imaginary part. In positive degree $g'(0)/g(0)$ therefore has strictly
 negative imaginary part, by summing reciprocals of the negatives of
-the roots. The constant case gives the zero derivative. Approximation
-by $v+\varepsilon\mathbf{1}$ and Hurwitz's theorem give the assertion
-for $v\ge0$. Likewise $J[x+ty,\ldots,x+ty]$ has only real roots for
-real $x$ and nonnegative $y$ whenever $J[y,\ldots,y]>0$, first by
-stability and conjugation for $y>0$, then by a limit.
+the roots. The constant case gives the zero derivative.
+Each nonzero derivative still has nonnegative coefficients.
+To allow zero coordinates in the frozen rows, add $\varepsilon>0$
+to all entries in those rows and pass to the limit. A coefficientwise
+limit of stable polynomials of bounded degree is stable or zero.
+Indeed, if a nonzero limit vanished at an interior point, one could
+restrict to a small complex line disc through it on which the limit
+was not identically zero. Such a direction exists by the first
+nonzero Taylor term. Uniform convergence on that disc contradicts
+the one-variable Hurwitz theorem. The same argument permits
+substitutions by real affine forms with nonnegative linear
+coefficients, by first adding $\mathrm{i}\varepsilon$ to each
+substituted coordinate.
+
+Consequently $J[x+ty,\ldots,x+ty]$ has only real roots for real $x$
+and nonnegative $y$ unless it vanishes identically. Indeed it has no
+roots in the upper half-plane, and nonreal roots come in conjugate
+pairs. If $J[y,\ldots,y]>0$ its degree is exactly $d$.
 
 For $d=2$ and the two positions $u,s$, $J=P H^{us}$. The discriminant
 gives $H[x,y]^2\ge H[x,x]H[y,y]$ for $y\ge0$ with $H[y,y]>0$.
@@ -60,11 +75,26 @@ Such a $y$ exists, for instance $A_u+A_s$. The hyperplane
 $H[x,y]=0$ is nonpositive, which proves the signature assertion.
 The restriction to $A_u,A_s$ has Gram matrix
 $\left(\begin{smallmatrix}T_{us}&1\\1&T_{su}\end{smallmatrix}\right)$,
-whose determinant is nonpositive. The integral proof in
-\texttt{Stability.lean}, \texttt{Leading.lean}, \texttt{Lorentz.lean}
-and \texttt{Curvature.lean} uses Gaussian integer tests and a leading
-coefficient limit for zero entries.
+whose determinant is nonpositive since its diagonal entries
+are nonnegative and a positive determinant would make it positive
+definite. This proves $f_{us}\ge0$.
 \end{proof}
+
+More generally, for any symmetric bilinear form $H$ with at most one
+positive eigenvalue and any real $w$ with $H[w,w]>0$, the form
+\[
+ R_w[x,y]=H[w,x]H[w,y]-H[w,w]H[x,y]
+\]
+is positive semidefinite. Indeed, subtracting
+$H[w,x]w/H[w,w]$ from $x$ gives a vector orthogonal to $w$ for $H$.
+Its square must be nonpositive, since otherwise it and $w$ span a
+positive plane. Expanding proves the claim. We may therefore use
+$R_w[x,y]^2\le R_w[x,x]R_w[y,y]$, including at zero seminorm.
+This applies also to complementary quadratic forms after deleting
+columns, since their diagonal polynomials are stable or identically
+zero by the same argument. A nonzero such form has nonnegative
+coefficients and hence is positive on the all-ones vector, so
+the discriminant proof applies to it.
 
 \paragraph{Swaps and strict positivity.}
 For distinct rows $u,s$ and distinct columns $i,j$ with
@@ -91,9 +121,68 @@ one block with more rows than available columns. Thus
 $T_{su}=T_{us}=0$, contradicting the last inequality.
 Consequently Hall's condition survives deletion of any row and any
 column. Every first minor is a positive integer, even at an unoccupied
-entry. In particular $PT_{us}\ge k$. These steps correspond to
-\texttt{Overlap.lean}, \texttt{OverlapBound.lean},
-\texttt{Separation.lean} and \texttt{Denominators.lean}.
+entry. In particular $PT_{us}\ge k$. Taking $s=u$ gives $P\ge k$.
+
+\paragraph{Coordinate comparison.}
+Fix $u\ne s$ and put $t=T_{su}>0$. For $H=H^{us}$ the positive
+semidefinite form $R_{A_s}$ has matrix $G_u G_u^\top-tH$.
+Its values on $(e_i,e_i)$, $(A_u,A_u)$ and $(e_i,A_u)$ are
+$G_{ui}^2$, $f_{us}$ and $G_{ui}-tG_{si}$, respectively. Hence, for
+$R=G_{si}/G_{ui}$,
+\begin{equation}\label{eq:geometry-ratio}
+ |1-tR|\le\sqrt{f_{us}},\qquad
+ T_{us}+tR^2\le2R,\qquad
+ f_{us}\le(t-1)^2+2t/k .
+\end{equation}
+The second inequality follows by squaring the first and dividing by
+$t$. The last follows from $T_{us}+t\ge2-2/k$.
+
+\begin{lemma}[Crossing a cut]\label{lem:geometry-cut}
+For any nontrivial partition of the rows and any integer $d\ge2$ with
+$2d^2\le k$, there are rows $v,w$ on opposite sides with
+\[
+ (1-2/d)G_{vi}\le G_{wi},\qquad
+ (1-2/d)G_{wi}\le G_{vi}\qquad\text{for every column }i.
+\]
+\end{lemma}
+\begin{proof}
+Draw the arc $v\to w$ for distinct rows when $T_{vw}\ge1-2/k$.
+Every pair has at least one orientation by the averaged swap.
+We first prove that every nonempty proper row set $S$ has an outgoing
+arc. A column is mixed if it meets both sides of the cut in positive
+entries. There is a mixed column since otherwise the columns meeting
+$S$ would be filled by $S$, contrary to $|N(S)|>|S|$.
+Both the row and column sums of $A_{vi}(p_{vi}-1)$ vanish, by
+regularity and Laplace expansion. Columns meeting only one side thus
+contribute zero to the sum over $S$. Some mixed column $i$ must have
+$\sum_{v\in S}A_{vi}(p_{vi}-1)\le0$. The complementary sum is
+nonnegative. Choose supported entries $v\in S$, $w\notin S$ there
+with $p_{vi}\le1\le p_{wi}$. The averaged swap gives
+$T_{vw}\ge1+(1-2/k)p_{wi}-p_{vi}\ge1-2/k$.
+
+Every row consequently reaches every other, since its reachable set
+has no outgoing arc. Take a shortest directed cycle meeting both
+sides of the given cut. Such a cycle exists by following a crossing
+arc and a shortest return path. If a nonconsecutive pair of vertices
+lies on opposite sides, a chord in either available orientation
+shortens the cycle while keeping both sides. Otherwise each side
+contains at most two cycle vertices, since all its cycle vertices
+must be neighbours of any cycle vertex on the opposite side. A cycle
+of length four would then alternate sides, and a diagonal in either
+orientation gives a crossing triangle. Thus the shortest cycle has
+length two or three.
+
+On an arc $v\to w$, take $R=G_{wi}/G_{vi}$. If $R<1$, then
+\eqref{eq:geometry-ratio} gives
+\[
+ 2R\ge (1-R^2)T_{vw}+R^2(T_{vw}+T_{wv})
+     \ge 1-2/k+R^2.
+\]
+Thus $R\ge1-\sqrt{2/k}\ge1-1/d$, also true for $R\ge1$.
+Between two vertices on opposite sides of our cycle one can travel
+in either direction in at most two steps. Multiplication and
+$(1-1/d)^2\ge1-2/d$ finish the proof.
+\end{proof}
 
 \begin{lemma}[Three-row cancellation]
 Let $I$ consist of three distinct rows, with
@@ -136,8 +225,9 @@ by curvature. Hence
  \le 7(S-6)+\frac{24b^2}{1-b}+\frac{54}{k}
  \le \frac{45b^2}{1-b}+\frac{54}{k}.
 \]
-This bounds each summand. See \texttt{TripleExpansion.lean},
-\texttt{TripleLinear.lean} and \texttt{Cancellation.lean}.
+Here every ordered overlap occurs once as $U$ and once as $D$.
+Each of the six squared remainders is at most $4b^2/(1-b)$, and
+$S-6\le3b^2$. Nonnegativity now bounds each summand.
 \end{proof}
 
 \begin{proposition}[Directional estimates in degrees three and four]
@@ -170,12 +260,7 @@ Multiplying the signed evaluations by $\prod_i\epsilon_i$ and averaging
 over all signs retains precisely $d!J[x_1,\ldots,x_d]/\prod_i\eta_i$,
 which proves the stated bounds.
 
-The integer argument in \texttt{TripleLaguerre.lean} shifts the cubic
-to eliminate its quadratic coefficient and tests the resulting
-Wronskian at rational points. \texttt{CubicDiagonal.lean} and
-\texttt{QuartDiagonal.lean} obtain diagonal bounds, and
-\texttt{TriMixed.lean} and \texttt{QuartMixed.lean} clear the direction
-scales before polarization. The estimates require the displayed
+The estimates require the displayed
 first and second directional bounds at the table being tested.
 No local minimality of an interpolated table is assumed.
 \end{proof}

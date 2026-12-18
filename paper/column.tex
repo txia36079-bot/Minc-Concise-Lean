@@ -9,8 +9,7 @@ $u,s$. Put
  \alpha=\alpha_s,\quad \beta=\alpha_u,
  \qquad N=\mathbf1\mathbf1^\top-d_sD^{-1}KD^{-1}.
 \]
-The first minors are positive, including at zero entries (the deleted
-Hall condition in \texttt{Separation.lean} and \texttt{Denominators.lean}).
+The strict Hall inequality proved above gives $G_{ui}>0$ even at zero entries. Write $W_{vi}=A_{vi}G_{vi}$.
 Each $\alpha_t$ is a probability vector. Since $KA_s=G_u$ and
 $K[A_s]=d_s$, the signature bound gives $N\succeq0$, $N\alpha=0$,
 $N_{ii}=1$, and
@@ -23,7 +22,7 @@ $I_i\ne\varnothing$. All sums indexed by $t,v$ below are over $I_i$.
 
 \begin{lemma}[Column equation]\label{lem:column-equation}
 Suppose $X_t=N[\alpha_t]\le\chi^2$ for all $t\in I_i$, where
-$0\le\chi\le 1/100$. Put $c_i=G_{ui}$, $b_t=(N\alpha_t)_i$, and define
+$0\le\chi<1$. Put $c_i=G_{ui}$, $b_t=(N\alpha_t)_i$, and define
 \[
  L_i=\sum_t\frac{\alpha_{ti}}{1-b_t},\qquad
  q_i^*=\frac1{L_i}\sum_t\frac{\alpha_{ti}\alpha_t}{(1-b_t)^2},
@@ -35,12 +34,10 @@ $(1+\chi)^{-1}$ and $(1-\chi)^{-1}$. For every $y\in\mathbb R^n$,
  (Q_i-\alpha_i)(Ny)_i
  &= y_i-\alpha_i\mathbf1^\top y+(q_i^*)^\top Ny+R_i(y),
  \label{eq:column-exact}\\
- |R_i(y)|&\le 60\chi^2\sqrt{L_i(N[y]-(Ny)_i^2)}.
+ |R_i(y)|&\le E_i\sqrt{L_i(N[y]-(Ny)_i^2)}.
  \label{eq:column-error}
 \end{align}
-In particular, if $\chi\le8b$ this gives the bound
-$7500b^2\sqrt{L_iN[y]}$. The equation uses the stated mass $Q_i$ even
-when it differs from one.
+One may take the nonnegative $E_i$ from \eqref{eq:column-variance} below. When $\chi\le1/100$ one may also take $E_i=60\chi^2$, so $\chi\le8b\le1/100$ permits $E_i=7500b^2$.
 \end{lemma}
 
 \begin{proof}
@@ -91,6 +88,37 @@ If the cubic roots are $l\le -a\le m\le a\le r$, then
 $lm+lr+mr\le -a^2$: the expression is affine in $m$, and the endpoint
 bounds follow from $(l+a)(r+a)\le0$ and $(l-a)(r-a)\le0$.
 Comparing the coefficient of $\lambda$ proves \eqref{eq:column-transfer}.
+For $h^\top x=1$ write $q_x=(c_i/d_s)Dx$ and
+$u_t=q_{x_t}=\alpha_t/(1-b_t)$. Apply \eqref{eq:column-transfer} to
+$z=x-x_t$. Since $M_t[z]=M_t[x]$ and
+$-K[z]=(N[Dz]-(\mathbf1^\top Dz)^2)/d_s$, this yields
+\begin{equation}\label{eq:column-transfer-normalized}
+ M_t[x]\le \frac{3(1-b_t)^2}{1-X_t}N[q_x-u_t].
+\end{equation}
+Write
+\[
+ S=\sum_t A_{ti}/g_t,\quad w_t=A_{ti}/(g_t S),\quad
+ \bar M=\sum_t w_tM_t,\qquad \bar x=\sum_t w_tx_t.
+\]
+Direct substitution gives $Sc_i^2=d_sL_i$,
+$w_t=\alpha_{ti}/((1-b_t)L_i)$ and $q_{\bar x}=\sum_t w_tu_t=q_i^*$.
+In particular $Q_i=\sum_t w_t/(1-b_t)$ has the asserted bounds and
+$\sqrt{N[q_i^*]}\le Q_i\chi$. Since $h^\top\bar x=1$,
+\eqref{eq:column-transfer-normalized} implies
+\[
+ \bar M[\bar x]\le\frac{3(1+\chi)}{1-\chi}
+ \left(\sum_t w_t N[u_t]-N[q_i^*]\right)\le E_i^2,
+\]
+where
+\begin{equation}\label{eq:column-variance}
+ E_i^2=\frac{3(1+\chi)}{1-\chi}
+ \left(\frac{\chi^2}{(1-\chi)^2}-N[q_i^*]\right).
+\end{equation}
+The first inequality uses the weighted variance identity, and the second uses
+$N[u_t]=X_t/(1-b_t)^2$. Thus
+$|z^\top\bar M\bar x|\le E_i\sqrt{\bar M[z]}$ by Cauchy--Schwarz.
+
+\medskip\noindent\emph{The improved bound for $\chi\le1/100$.}
 For $z=x_v-x_t$ we have
 \[
  -K[z]\le\frac1{d_s}
@@ -141,11 +169,6 @@ For a vanishing seminorm, divide by the seminorm plus a positive
 quantity and then let that quantity tend to zero.
 
 \medskip\noindent\emph{Averaging and changing coordinates.}
-Write
-\[
- S=\sum_t A_{ti}/g_t,\quad w_t=A_{ti}/(g_t S),\quad
- \bar M=\sum_t w_tM_t,\qquad \bar x=\sum_t w_tx_t.
-\]
 Multiply the two-row identity by $w_tw_v$ and sum over ordered pairs.
 The diagonal terms vanish since $M_tx_t=0$; the left side sums to
 $2z^\top\bar M\bar x$. By \eqref{eq:column-cross} and Cauchy--Schwarz,
@@ -154,6 +177,7 @@ $2z^\top\bar M\bar x$. By \eqref{eq:column-cross} and Cauchy--Schwarz,
  \le \tfrac12(20/3)13\chi^2\sum_t w_t\sqrt{M_t[z]}
  \le 60\chi^2\sqrt{\bar M[z]} .
 \]
+We now use either estimate for $|z^\top\bar M\bar x|$ on $h^\perp$.
 For $n_i=(Ny)_i$ put $z=D^{-1}(y-(\mathbf1^\top y-n_i)\alpha)$.
 Then $h^\top z=0$ because $\mathbf1^\top Dz=n_i$ and $NDz=Ny$.
 From \eqref{eq:column-expansion} and $h^\top\bar x=1$,
@@ -161,47 +185,66 @@ From \eqref{eq:column-expansion} and $h^\top\bar x=1$,
  Sz^\top\bar M\bar x=z_i-z^\top K\bar x,\qquad
  S\bar M[z]=-K[z].
 \]
-Substituting the formula for $g_t$ gives
-$Sc_i^2=d_sL_i$, $w_t=\alpha_{ti}/((1-b_t)L_i)$ and
-$D\bar x=(d_s/c_i)q_i^*$. This also proves the stated bounds on $Q_i$.
+We have $D\bar x=(d_s/c_i)q_i^*$ and
+$c_i z_i=y_i-\alpha_i(\mathbf1^\top y-n_i)$.
 In particular,
 \[
  c_i z^\top K\bar x=n_iQ_i-(q_i^*)^\top Ny,\qquad
  -Sc_i^2 K[z]=L_i(N[y]-n_i^2).
 \]
-Taking $R_i(y)=-Sc_i z^\top\bar M\bar x$ gives the equation with error at most $60\chi^2\sqrt{L_i(N[y]-n_i^2)}$.
+Taking $R_i(y)=-Sc_i z^\top\bar M\bar x$ proves \eqref{eq:column-exact} and \eqref{eq:column-error}.
 \end{proof}
 
-\paragraph{Use in a local band.}
-Take $b=m/P$ with $m$ an integer. Suppose $k^{-1/2}\le b\le 1/2000$ and for every $t\in I_i$ all
-six directed overlaps between distinct members of $\{u,s,t\}$ differ
-from one by at most $b$. The three-row bound in the normalization needed
-here is
-\[
- 0\le d_t^2-d_s K[A_t]\le 400 b^2d_t^2 .
-\]
-For the integer proof see \texttt{Cancellation.lean}
-(\texttt{LocalMinimum.triple\_error}), \texttt{Relative.lean}
-and \texttt{SmallBand.lean} (\texttt{BandTriple.relative}).
-Indeed $K[A_t]$ is the normalized three-row value with three copies of
-$A_t$. Thus $X_t\le400b^2$ and we may take $\chi=20b$.
-In particular, substituting $y=\beta$ and using
-$|(q_i^*)^\top N\beta|\le Q_i\chi\sqrt{f_{us}}$ gives
-\[
- \left|(Q_i-\alpha_i)\omega_i-(\beta_i-\alpha_i)\right|
- \le (Q_i\chi+60\chi^2\sqrt{L_i})\sqrt{f_{us}} .
-\]
-This form retains the individual entries of the two selected rows.
-For $y=e_j$, $j\ne i$, the corresponding estimate is
+\begin{corollary}[Comparison at a specified column]\label{cor:column-comparison}
+Under the hypotheses of Lemma~\ref{lem:column-equation},
+\begin{align}
+ |Q_i\omega_i-W_{ui}+W_{si}|
+ &\le \bigl(\sqrt{N[q_i^*]}+E_i\sqrt{L_i}\bigr)\sqrt{f_{us}},
+ \label{eq:column-W}\\
+ -\omega_i
+ &\le \frac{W_{si}}{Q_i}+\frac{(1+\chi)\chi}{1-\chi}
+ \sqrt{1+\frac{3L_i(1+\chi)}{1-\chi}}\sqrt{f_{us}}.
+ \label{eq:column-coarse}
+\end{align}
+For $j\ne i$ one has
 \[
  \left|(Q_i-\alpha_i)
  \left(1-\frac{d_s H^{us}_{ij}}{G_{ui}G_{uj}}\right)+\alpha_i\right|
- \le Q_i\chi+60\chi^2\sqrt{L_i}.
+ \le Q_i\chi+E_i\sqrt{L_i}.
 \]
-\begingroup\raggedright The integer implementations of the transfer, polarization and weighted
-average are in \texttt{BandTransfer.lean}, \texttt{BandKernel.lean},
-\texttt{BandPair.lean} and \texttt{BandAverage.lean}; they allow
-larger absolute constants. The coordinate shift and the error after
-clearing denominators are in \texttt{CoordinateShift.lean} and
-\texttt{ShiftEstimate.lean}.
-\par\endgroup
+\end{corollary}
+\begin{proof}
+With $y=\beta$ in \eqref{eq:column-exact}, use $\beta_i=W_{ui}$ and
+$\alpha_i(1-\omega_i)=W_{si}$. Then
+$Q_i\omega_i=W_{ui}-W_{si}+(q_i^*)^\top N\beta+R_i(\beta)$,
+which gives \eqref{eq:column-W} by Cauchy--Schwarz. With
+$C=3(1+\chi)/(1-\chi)$ and $a=\sqrt{N[q_i^*]}$, the variance choice
+gives $a^2+E_i^2/C=\chi^2/(1-\chi)^2$. Thus
+$a+E_i\sqrt{L_i}\le \chi\sqrt{1+CL_i}/(1-\chi)$ by
+two-dimensional Cauchy--Schwarz. Divide by $Q_i\ge1/(1+\chi)$
+and drop $-W_{ui}/Q_i$ to obtain \eqref{eq:column-coarse}.
+The last assertion uses $y=e_j$, $N_{jj}=1$ and
+$\sqrt{N[q_i^*]}\le Q_i\chi$.
+\end{proof}
+
+\paragraph{Use in a local band.}
+Suppose for every $t\in I_i$ all six directed overlaps between distinct
+members of $\{u,s,t\}$ differ from one by at most $b<1$. In the
+three-row cancellation lemma take $(v,w,z)=(t,s,u)$. Its directed
+upper bound is $d_t^2/d_s$, and the value for three copies of $A_t$
+is $K[A_t]$. Consequently
+\begin{equation}\label{eq:column-local}
+ 0\le X_t=1-\frac{d_s K[A_t]}{d_t^2}
+ \le \frac{1+b}{(1-b)^2}
+ \left(\frac{45b^2}{1-b}+\frac{54}{k}\right).
+\end{equation}
+For $k^{-1/2}\le b\le1/2000$ this is at most $400b^2$, so
+$\chi=20b$ suffices. For $50/\sqrt{k}\le b\le0.066$ the coefficient
+of $b^2$ is at most
+$(1.066/0.934^2)(45/0.934+54/2500)<60$, allowing $\chi=8b$.
+In both cases
+\[
+ L_i\le\frac{p_{ui}}{(1-b)(1-\chi)}
+\]
+by $\sum_t A_{ti}\le k$. No lower bound on $L_i$ beyond positivity
+is needed.

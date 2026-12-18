@@ -16,7 +16,7 @@
 \allowdisplaybreaks
 \title{Minc's Conjecture 24 for Large Degrees}
 \author{}
-\date{\small Revised concise manuscript with a companion Lean proof}
+\date{\small Revised manuscript}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,17 +59,6 @@ $o(k)$ statement. We take $k\ge 3q$ throughout the local argument.
 This permits two- and three-row moves. Larger moves require their own
 budget check. No threshold in the argument depends on $n$.
 
-\paragraph{Reading the proof.}
-The companion formalization is part of this concise proof.
-We give the mathematical argument and use named results in the accompanying
-Lean files for the longer finite estimates, especially the propagation
-of errors, selection of rows and coordinate bounds. File names refer to
-the root of the repository. All minors are divided by the permanent
-of the current matrix unless a different normalization is specified.
-In the formalization denominators are cleared, so a deviation of size
-$b$ in normalized units corresponds to a numerator of size $bP$.
-The formalized conclusion is existential and we make no claim here
-about a numerical value of $K_0$.
 \input{geometry}
 \input{path}
 \input{tilt}
@@ -84,17 +73,6 @@ thresholds for this fixed $q$. Thus the improving redistribution exists.
 A global minimum is in particular a $1$-local minimum, so $K(1)$ suffices
 for the first assertion.
 \end{proof}
-\paragraph{Formal verification.}
-The definitions are in \texttt{Model.lean} and \texttt{Local.lean}.
-The last analytic input is discharged in \texttt{PBFinish.lean} using
-the algebraic closedness of $\mathbb C$. The theorem
-\texttt{Minc.concise\_main} has type
-$\texttt{Minc.SparseDescent}\land\texttt{Minc.LargeDegree}$.
-Run \texttt{lake build} and \texttt{lake env lean Minc.lean} with
-the pinned toolchain to check the statement and its axiom dependencies.
-The kernel checks the formal theorem. Expository estimates in this
-article may use different constants from their integer counterparts.
-
 \begin{thebibliography}{5}
 \bibitem{ego} G. P. Egorychev, The solution of van der Waerden's problem for permanents, Adv. Math. 42 (1981), 299--305.
 \bibitem{fal} D. I. Falikman, Proof of the van der Waerden conjecture on the permanent of a doubly stochastic matrix, Mat. Zametki 29 (1981), 931--938.

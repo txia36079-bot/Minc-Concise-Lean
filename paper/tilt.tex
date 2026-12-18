@@ -15,8 +15,20 @@ then replacing these rows by $(X+Y)/2$ gives permanent below $F_\ell/4$.
 Put $m=2\ell$, $C_j=\binom{m}{j}F_j$ and $Q(z)=\sum_j C_jz^j$.
 The new permanent is $2^{-m}Q(1)$. Applying the directional derivatives
 for the fixed rows to $\prod_i z_i$ and substituting $zX+Y$ gives
-$Q/m!$. Stability under these operations gives only real nonpositive roots
-(by continuity for zero coordinates, since $C_\ell>0$).
+$Q/m!$. For every real stable homogeneous polynomial $H$ of positive
+degree with nonnegative coefficients and every strictly positive
+direction $v$, the polynomial $t\mapsto H(z+tv)$ has full degree
+because $H(v)>0$. If every coordinate of $z$ has positive imaginary
+part, all its roots lie strictly below the real axis. Its logarithmic
+derivative at zero therefore has strictly negative imaginary part, so
+$D_v H(z)\ne0$. By Hurwitz's theorem the limit as $v+\varepsilon
+\mathbf1\to v$ gives stability or the zero polynomial for nonnegative
+directions. Substitution of $zX+Y$ preserves nonvanishing in the upper
+half-plane for strictly positive $X$. Hurwitz's theorem again allows
+zero coordinates by replacing $X$ by $X+\varepsilon\mathbf1$.
+The positive coefficient $C_\ell$ excludes the zero polynomial.
+Conjugation forces real roots, and coefficient positivity excludes
+positive real roots.
 Let $x=C_{\ell+1}/C_\ell=\ell a/(\ell+1)$ and $Z=Q(1/x)$.
 Each root $r$ contributes $1-p+pz$ to $Q(z/x)/Z$, with
 $p=(1-rx)^{-1}$. Thus $f_j=C_j x^{-j}/Z=\Pr(S=j)$ for a sum $S$
@@ -61,7 +73,9 @@ Thus
  \log\mathbb E[x^{S-\ell}]
  \le (\mu-\ell)\log x+V(\log x)^2\le 1+32R .
 \]
-Finally $\binom{2\ell}{\ell}/4^\ell\le1/\sqrt{\ell+1}$ by induction.
+For $b_j=4^{-j}\binom{2j}{j}$ we have $b_0=1$ and
+$b_{j+1}/b_j=(2j+1)/(2j+2)\le\sqrt{(j+1)/(j+2)}$, by squaring.
+Consequently $b_\ell\le1/\sqrt{\ell+1}$.
 Undoing the tilt gives
 \[
  \frac{Q(1)}{4^\ell F_\ell}
@@ -71,9 +85,3 @@ Undoing the tilt gives
 \]
 Choose $M$ so the right side is strictly below $1/4$.
 \end{proof}
-The integer proof in \texttt{PBSign}, \texttt{PBDense} and
-\texttt{PBUpper} obtains the root restriction from a polynomial sign
-test, including at multiple roots. The conditional argument is in
-\texttt{PBLocal} and \texttt{PBVariance}. The formal proof bounds the
-product directly in \texttt{PBMGF} and uses its own sufficient threshold
-in \texttt{PBThreshold}.

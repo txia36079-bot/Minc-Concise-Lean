@@ -32,9 +32,8 @@ requirements are
 \end{gathered}
 \end{equation}
 Then the mean permanent after resampling $X\cup V$ is strictly below
-$P$, contradicting local minimality. This is
-\texttt{GroupDescentAt} in \texttt{GroupDescent.lean}, with widths
-divided by $P$ and the gap divided by $P^2$. Only the distinguished
+$P$, contradicting local minimality. This is Lemma~\ref{lem:joint-resampling}
+with integer widths $Ph,Pr$. Only the distinguished
 pair $(u,s)$ needs the lower bound on curvature.
 
 \subsection{Levels reached from an extreme entry}
@@ -57,7 +56,6 @@ $\sigma=1$, the swap inequality averaged over the other row gives
 $T_{vu}\ge1+(1-2/k)\delta-2/k\ge1+\delta/2$.
 Thus $T_{uv}\le1/T_{vu}$. For $\sigma=-1$, interchanging the roles
 of the supported entries gives $T_{uv}\ge1+\delta-2/k$.
-These are the two cases of \texttt{ExtremeLevel.lean}.
 
 For any candidate $s\ne u$, put $t=T_{su}$ and
 $J=t p_{si}-p_{ui}$. The averaged swap and the two-row quadratic
@@ -69,13 +67,135 @@ form give, respectively,
 Indeed the swap gives $p_{si}\ge(1-2/k)p_{ui}+1-t$.
 For the second bound apply Cauchy--Schwarz to
 $G_uG_u^\top-tH^{us}$ at $e_i,A_u$, and multiply by $k$.
-The formal estimates are in \texttt{TiltSwap.lean} and
-\texttt{Coordinate.lean}. We will use throughout
+We will use throughout
 \[
  2-2/k-T_{us}\le t\le 1/T_{us}.
 \]
 In particular the sign of $t-1$ is controlled when the level
 $a_s$ is separated from zero on a scale much larger than $1/k$.
+
+\subsection{Local comparisons, including unoccupied entries}
+
+The following lemma is independent of \eqref{eq:sel-fifth} and
+of the choice of an extreme entry. We will use it again after
+support compression. Write $d_G(v,w)=\max_j|\log(G_{wj}/G_{vj})|$,
+$W_{vj}=A_{vj}G_{vj}$ and $\omega_j^{vw}=1-T_{wv}G_{wj}/G_{vj}$.
+Then $d_G$ satisfies the triangle inequality and
+$|\log(T_{zw}/T_{zv})|\le d_G(v,w)$ by averaging against $A_z$.
+
+\begin{lemma}[Local comparison]\label{lem:sel-local}
+Suppose $\max\{\delta,k^{-1/2}\}\le\eta\le(5\cdot10^{14})^{-1}$
+and put $b=100\eta$. For distinct rows $v,w$, call a column $j$
+local if some $r$ with $A_{rj}>0$ has the property that the pairwise
+$d_G$ distances among $v,w,r$ are at most $50\eta$. Then
+\begin{equation}\label{eq:sel-local}
+ |p_{vj}-1|,|p_{wj}-1|\le b,\qquad |\omega_j^{vw}|\le60b^2
+ \qquad(j\text{ local}).
+\end{equation}
+For distinct local columns $i,j$ we have $|k^2H^{vw}_{ij}-1|\le40b$.
+Also, for any reference row $u$ and $a_v=T_{uv}-1$,
+\begin{align}
+ m/k &\le 4\cdot10^6\eta^2,\label{eq:sel-entry}\\
+ |(p_{vj}-p_{wj})-(a_v-a_w)|&\le 10^{17}\eta^2
+ \quad(A_{vj}A_{wj}>0,\ a_v\ge-2\eta,\ a_w\le2\eta),
+ \label{eq:sel-edge}\\
+ |T_{vw}-1-(a_w-a_v)|&\le 10^{17}\eta^2
+ \quad(|a_v|,|a_w|\le\eta).\label{eq:sel-spread}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+If distinct $v,w$ share a column, apply the averaged swap there in both
+directions to obtain $T_{vw},T_{wv}\ge1-2\eta-2(1+\eta)/k$.
+The product bound gives $|T_{vw}-1|,|T_{wv}-1|\le2.02\eta$.
+For every pair we have
+\[
+ f_{vw}\le (T_{wv}-1)^2+2T_{wv}/k,\qquad
+ |\omega_j^{vw}|\le\sqrt{f_{vw}},
+\]
+by the sum bound and the second inequality of \eqref{eq:sel-margin}
+(which does not use support). Thus for a shared column
+$\sqrt{f_{vw}}\le2.5\eta$ and $d_G(v,w)\le6\eta$ by taking logarithms
+of $G_{wj}/G_{vj}=(1-\omega_j^{vw})/T_{wv}$. Similarly
+$|a_v|\le10\eta$ implies $d_G(u,v)\le25\eta$, this time using
+$T_{uv}$ and $\omega_j^{vu}$. These logarithmic bounds follow from
+$|\log(1+x)|\le |x|/(1-|x|)$.
+
+Suppose $j$ is local. Comparing to $p_{rj}$ gives the first two
+bounds in \eqref{eq:sel-local}, whether or not $A_{vj}A_{wj}>0$.
+For any $t$ with $A_{tj}>0$, the shared column gives $d_G(t,r)\le6\eta$.
+Hence all directed overlaps among $v,w,t$ differ from one by at most
+$\exp(56\eta)-1\le b$. For now assume $I_j=\{t\notin\{v,w\}:A_{tj}>0\}$
+is nonempty. Apply the column equation of
+Section~\ref{sec:column-cancellation} with $u,s,i$ replaced by $v,w,j$.
+Indeed, the three-row cancellation estimate gives
+\[
+ X_t=1-\frac{T_{wv} H^{vw}[A_t]}{T_{tv}^2}
+ \le\frac{1+b}{(1-b)^2}\left(\frac{45b^2}{1-b}+\frac{54}{k}\right)
+ \le400b^2 ,
+\]
+since $H^{vw}[A_t]$ is the normalized value for three copies of $A_t$.
+Take $\chi=20b$. Then $0.99\le Q_j\le1.01$ and
+$L_j\le (1+b)/((1-b)(1-\chi))\le2$ by the column sum.
+With $y=\beta$ in \eqref{eq:column-exact}, use
+$\alpha_j(1-\omega_j^{vw})=W_{wj}$ and $\beta_j=W_{vj}$.
+Cauchy--Schwarz gives
+$|(q_j^*)^\top N\beta|\le Q_j\chi\sqrt{f_{vw}}$, so
+\begin{equation}\label{eq:sel-weight}
+ |Q_j\omega_j^{vw}-W_{vj}+W_{wj}|
+ \le (Q_j\chi+60\chi^2\sqrt{L_j})\sqrt{f_{vw}}
+ \le 21b\sqrt{f_{vw}}.
+\end{equation}
+
+To bound $m$, suppose $A_{vj}=m\ge2$. The rows supporting column
+$j$ form a proper set since $n\ge k$. Every nontrivial cut of rows
+has a mixed column: otherwise one side would fill its own columns,
+contrary to strict Hall. Thus some $w$ with $A_{wj}=0$ shares another
+column with a row supporting $j$. We have $d_G(v,w)\le12\eta$, and
+$j$ is local with witness $v$. Also $I_j\ne\varnothing$, since
+$A_{vj}=k$ would violate strict Hall for the singleton $\{v\}$.
+By the first inequality of \eqref{eq:sel-margin} at $(v,j)$,
+\[
+ \omega_j^{vw}\le b(b+\eta)/(1-\eta)+2(1+b)/k\le2b^2.
+\]
+As $\sqrt{f_{vw}}\le1.01b$, \eqref{eq:sel-weight} implies
+$(1-\eta)m/k\le W_{vj}\le 1.01\cdot2b^2+21\cdot1.01b^2$.
+Hence $m/k\le 28b^2$ also when $m=1$, proving \eqref{eq:sel-entry}.
+Now $2m<k$, so $I_j$ is nonempty for every pair and column.
+For any local column $|W_{vj}-W_{wj}|\le(1+\eta)m/k$.
+Substitution in \eqref{eq:sel-weight} proves \eqref{eq:sel-local}.
+For $i\ne j$, put $y=e_i$ in \eqref{eq:column-exact}.
+Using $\alpha_j\le(1+b)m/((1-b)k)\le30b^2$ yields
+\[
+ |N_{ji}|\le \frac{30b^2+Q_j\chi+60\chi^2\sqrt{L_j}}{Q_j-30b^2}
+ \le 23b.
+\]
+If $i$ is local too, the claimed bound follows from
+$k^2H^{vw}_{ij}=p_{vi}p_{vj}(1-N_{ji})/T_{wv}$.
+
+Finally, if $|a_v|,|a_w|\le10\eta$, each column of the support of
+$A_u$ is local for $v,w$ with witness $u$. For $v\ne w$, average
+$T_{wv}G_{wj}/G_{vj}=1-\omega_j^{vw}$ with weights
+$A_{uj}G_{vj}/T_{uv}$. This gives
+\[
+ \left|T_{wv}\frac{1+a_w}{1+a_v}-1\right|\le60b^2,
+ \qquad |T_{wv}-1-(a_v-a_w)|\le100b^2 ,
+\]
+where the second inequality uses $|a_v-a_w|\le20\eta$.
+Interchanging $v,w$ gives \eqref{eq:sel-spread}.
+Under the one-sided hypotheses of \eqref{eq:sel-edge}, the shared
+column gives $d_G(v,w)\le6\eta$. Therefore
+\[
+ 1+a_v\le(1+2\eta)e^{6\eta},\qquad
+ 1+a_w\ge(1-2\eta)e^{-6\eta},
+\]
+so both absolute levels are at most $10\eta$. The column $j$ is
+local with witness $v$. Now
+$p_{vj}-p_{wj}=p_{wj}(T_{wv}-1)+p_{vj}\omega_j^{vw}$, giving
+\eqref{eq:sel-edge} with error at most
+$100b^2+\eta b+2\cdot60b^2$. Both comparisons are identities for
+$v=w$.
+\end{proof}
 
 \subsection{Counting rows at small deviation}
 
@@ -96,30 +216,8 @@ $L\le2\cdot10^{17}\delta^2$. Thus $D(2H+L)\le\delta$ and
 $H\le\delta/1000$. Also $M\le\ell\delta^2\le M+1$ and
 $2(q+D)\ell\le k$ by \eqref{eq:sel-fifth} for large $k$.
 
-We record precisely the local consequences of column cancellation
-needed for counting. Under the support bound $\delta\le(5\cdot
-10^{14})^{-1}$ and $k\delta^2\ge1$, they are
-\begin{align}
- m/k &\le 4\cdot10^6\delta^2,\label{eq:sel-entry}\\
- |(p_{vj}-p_{wj})-(a_v-a_w)|&\le L
- \quad(A_{vj}A_{wj}>0,\ a_v\ge-2\delta,\ a_w\le2\delta),
- \label{eq:sel-edge}\\
- |T_{vw}-1-(a_w-a_v)|&\le L
- \quad(|a_v|,|a_w|\le\delta).\label{eq:sel-spread}
-\end{align}
-\begingroup\emergencystretch=3em
-The entry bound follows from
-\texttt{support\_entry} in \texttt{SupportEntry.lean} with width $P\delta$. The shared-column
-comparison follows from \texttt{level\_edge} in \texttt{LevelEdge.lean}.
-There the one-sided level assumptions first give two-sided control
-by \texttt{LevelLink.lean}. The coordinate estimate of
-\texttt{LevelTilt.lean} is then averaged against $A_u$ in
-\texttt{LevelAverage.lean} and compared with its value at $j$.
-For arbitrary pairs, \texttt{LevelSpread.lean} and
-\texttt{ClusterSpread.lean} give \eqref{eq:sel-spread}.
-In particular \eqref{eq:sel-edge} does not require an a priori
-bound on the levels of every row.
-\par\endgroup
+Apply Lemma~\ref{lem:sel-local} with $\eta=\delta$. The errors in
+\eqref{eq:sel-edge} and \eqref{eq:sel-spread} are at most $L$.
 
 \begin{lemma}[Rows in a crossed interval]\label{lem:sel-interval}
 If $[b,b+6NL]\subset[-\delta,\delta]$ and some levels are at most
@@ -133,9 +231,13 @@ $B=\{v:|a_v-\lambda|\le2L\}$. Write
 \[
  c(S,U)=\sum_j\sum_{v\in S,w\in U}A_{vj}A_{wj}.
 \]
-The mixed-column property gives $c(S,U)>0$
-(\texttt{Mixed.lean}). The cut identity is
-$\sum_{j,v\in S,w\in U}A_{vj}A_{wj}(p_{vj}-p_{wj})=0$.
+Strict Hall gives $c(S,U)>0$. By cancellation between pairs
+in $S\times S$, we can extend the sum over $w$ to all rows. The
+column and row Laplace expansions give
+\[
+ \sum_{j,v\in S,w\in U} A_{vj}A_{wj}(p_{vj}-p_{wj})
+ =k\sum_{v\in S,j} A_{vj}(p_{vj}-1)=0 .
+\]
 By \eqref{eq:sel-edge} the difference on each contributing pair
 is at least $-L$, and at least $L$ unless both rows lie in $B$.
 Hence $c(S,U)\le2c(S\cap B,U\cap B)$.
@@ -164,30 +266,20 @@ This last choice controls the contribution from column $i$.
 Indeed $k\delta^2\ge10^8$ for large $k$, and the bounds on $t$
 give $\delta/20\le\sigma(t-1)\le\delta/4$. Thus
 \eqref{eq:sel-margin} gives $J\ge\delta^2/100$. To obtain
-quadratic curvature we need the sharper coordinate bound
+quadratic curvature, observe that $|a_s|\le\delta$ gives
+$d_G(u,s)\le25\delta$ as in the proof of Lemma~\ref{lem:sel-local}.
+Thus $i$ is local with witness $u$. Since $J=-p_{ui}\omega_i^{us}$,
+\eqref{eq:sel-weight} with $b=100\delta$ and $Q_i\ge0.99$ gives
 \begin{equation}\label{eq:sel-tilt}
- J\le 2p_{ui}p_{si}A_{si}/k
-          +21000\delta\,p_{ui}\,g/P,
- \qquad g\in\mathbb Z_{\ge0},\quad g^2\ge P^2 f_{us}.
+ J\le \frac{p_{ui}}{Q_i}
+ \left(p_{si}A_{si}/k+2100\delta\sqrt{f_{us}}\right)
+ \le 8/\ell+5000\delta\sqrt{f_{us}}.
 \end{equation}
-This is \texttt{small\_tilt} in \texttt{SmallTilt.lean} after
-division by $P^3/k$. The construction
-in \texttt{NearColumns.lean} and the estimate in
-\texttt{ZeroCell.lean} give the required local bounds, including
-$p_{si}\le2$ even when $A_{si}=0$. The proof applies
-\texttt{PointBound.lean} to the coordinate difference
-$A_{ui}G_{ui}-A_{si}G_{si}$, absorbing the positive first term
-as in \texttt{absorb\_row}.
-If $10^{18}f_{us}<\delta^2$, take
-$g=\lfloor P\delta/10^8\rfloor$. This is admissible since
-$P^2 f_{us}$ is a nonnegative integer (if $g=0$ it vanishes,
-and otherwise $P\delta<2\cdot10^8g$).
-Equation \eqref{eq:sel-tilt} now implies
-\[
- J\le 8/\ell+42000\delta^2/10^8<\delta^2/100,
-\]
-a contradiction. This proves the last condition of
-\eqref{eq:sel-input} and completes the selection in the small case.
+Here $p_{ui},p_{si}\le2$ by locality, even if $A_{si}=0$.
+If $10^{18}f_{us}<\delta^2$, this upper bound is at most
+$(8/10^6+5000/10^9)\delta^2<\delta^2/100$, a contradiction.
+This proves the last condition of \eqref{eq:sel-input} and
+completes the selection in the small case.
 
 \subsection{Selection without a small support bound}
 
@@ -212,28 +304,15 @@ In particular $W_0r\le1$, $100\ell\le dh$, and
 $M\le\ell r^2\le 4\cdot310^2 M$. The row budgets hold since
 $\ell$ is fixed.
 
-We recall the short crossing argument used to find rows at this
-scale. For any integer $d'\ge2$ with $2(d')^2\le k$, every
+Use Lemma~\ref{lem:geometry-cut}. For any integer $d'\ge2$ with $2(d')^2\le k$, every
 nontrivial cut contains a pair $v,w$ on opposite sides satisfying
 \begin{equation}\label{eq:sel-near}
  (1-2/d')G_{vj}\le G_{wj},\qquad
  (1-2/d')G_{wj}\le G_{vj}\quad\text{for every }j .
 \end{equation}
-For a proof, draw $v\to w$ when $T_{vw}\ge1-2/k$. The lower
-bound on $T_{vw}+T_{wv}$ makes the digraph semicomplete.
-The cut identity and column averaging produce a shared column
-with a supported value at most one on the first side and at least
-one on the second; the averaged swap then supplies an outgoing
-arc (\texttt{CutSign.lean}, \texttt{Extremes.lean}). A shortest
-directed cycle meeting both sides has length at most three, since
-any chord across the cut shortens it in one direction.
-The arc estimate in \texttt{Ratio.lean} gives
-$k(G_{vj}-G_{wj})^2\le2G_{vj}^2$ on $v\to w$ when
-$G_{vj}\ge G_{wj}$. Following at most two arcs in either direction
-gives \eqref{eq:sel-near} (\texttt{ShortCycle.lean},
-\texttt{Close.lean}).
 
-Use $d'=\lfloor4/\rho\rfloor+1$. At any crossed threshold
+Take $d'=\lfloor4/\rho\rfloor+1$, so $2(d')^2\le50/\rho^2\le k$.
+At any crossed threshold
 $\tau\le2$ for $T_{uv}$ the lower endpoint of a crossing pair has
 overlap in $[\tau-\rho,\tau)$, by averaging
 \eqref{eq:sel-near} against $A_u$. By \eqref{eq:sel-far}, we may
@@ -248,8 +327,6 @@ Since $\delta\ge100\rho$, the left side of
 \]
 Here $\delta/(1+\delta)\ge1/(2C)$ and $1/k\le\rho^2/10^6$.
 As $p_{ui}\le1+\delta$, this proves $r^2\le R f_{us}$.
-See \texttt{LargeEndpoint.lean}, \texttt{LargeMargin.lean}
-and \texttt{LargeGap.lean} for the integer inequalities.
 
 Starting at each center $z=u,s$, repeatedly use
 \eqref{eq:sel-near} with $d'=d$ across the cut of the rows already
@@ -258,7 +335,8 @@ Each new row is at distance at most $\ell$ steps from the center.
 Thus any two rows in one group have minor vectors comparable in
 both directions with factor at least $1-4\ell/d$. Averaging against
 $A_w$ shows that replacing $z$ by a member $v$ changes $T_{wz}$
-by at most $h$ whenever $T_{wz}\le2$, since $100\ell\le dh$.
+by at most $2(4\ell/d)/(1-4\ell/d)\le h$ whenever $T_{wz}\le2$,
+since $100\ell\le dh$.
 The same comparison gives within-group width $h$ by using a
 diagonal overlap. For $w$ in the group at $s$ this yields
 $\rho-h\le |T_{uw}-1|\le 3\rho$, so $w$ cannot belong to the
@@ -267,20 +345,15 @@ indeed $2-2/k-x\le y\le1/x$ yields $|y-1|\le10b$ whenever
 $|x-1|\le b$, $1/k\le b\le1/10$. Replacing $u$ by any member
 $v$ of its group gives $|T_{wv}-1|\le31\rho$, and reversing once
 more gives $|T_{vw}-1|\le310\rho$. This proves the required
-two-sided control (\texttt{NearBall.lean}, \texttt{BallControl.lean},
-\texttt{ReverseShift.lean}, \texttt{LargeGroups.lean}).
+two-sided control.
 
 \begin{proof}[Conclusion of the proof of Proposition~\ref{prop:selection}]
 Both cases of \eqref{eq:sel-fifth} have produced a forbidden
-mean decrease. See \texttt{Selection.lean}, theorem
-\texttt{extreme\_of\_groups\_at}. Hence $10^{50}k^2\delta^5\le1$.
+mean decrease. Hence $10^{50}k^2\delta^5\le1$.
 Take $e=\max\{P\delta,\lceil P/\sqrt{k}\rceil\}$, an integer since
 $Pp_{ui}$ is integral. As $P\ge k$, the rounded term divided by
 $P$ is at most $2/\sqrt{k}$. It too satisfies the fifth-power
 inequality for all sufficiently large $k$. Thus
 $\epsilon\le10^{-10}k^{-2/5}$, which gives the remaining two
-upper bounds for large $k$. This last argument is
-\texttt{compression\_of\_extreme} in \texttt{ExtremeDescent.lean},
-with the rounding and power comparisons in \texttt{FloorScale.lean},
-\texttt{FloorFifth.lean} and \texttt{FifthSmall.lean}.
+upper bounds for large $k$.
 \end{proof}
